@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102B50">
+  <title>Student Portal | Digitaldreamer_Admin</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-page" data-portal="student">
+  <div class="portal-layout">
+    <aside class="portal-sidebar" id="portalSidebar">
+      <a class="portal-brand" href="index.html" aria-label="Digitaldreamer_Admin home">
+        <span class="portal-brand-icon" aria-hidden="true">D</span>
+        <span><strong>Digitaldreamer_Admin</strong><small>Student portal</small></span>
+      </a>
+      <nav class="portal-nav" aria-label="Student portal navigation">
+        <p class="nav-caption">LEARNING</p>
+        <button type="button" class="portal-nav-link is-active" data-view="overview"><span>◫</span> Overview</button>
+        <button type="button" class="portal-nav-link" data-view="available-training"><span>▣</span> Available training</button>
+        <button type="button" class="portal-nav-link" data-view="my-courses"><span>▤</span> My courses</button>
+        <button type="button" class="portal-nav-link" data-view="materials"><span>▧</span> Course materials</button>
+        <button type="button" class="portal-nav-link" data-view="schedule"><span>◷</span> Schedule</button>
+        <button type="button" class="portal-nav-link" data-view="attendance"><span>✓</span> Attendance</button>
+        <button type="button" class="portal-nav-link" data-view="progress"><span>↗</span> Learning progress</button>
+        <button type="button" class="portal-nav-link" data-view="siwes"><span>▤</span> SIWES</button>
+        <button type="button" class="portal-nav-link" data-view="certifications"><span>✦</span> Certification prep</button>
+        <p class="nav-caption nav-caption-spaced">ACCOUNT</p>
+        <button type="button" class="portal-nav-link" data-view="settings"><span>⚙</span> Profile &amp; security</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="sidebar-avatar" id="sidebarInitials">S</span>
+        <span class="sidebar-account"><strong id="sidebarName">Loading account</strong><small>Student</small></span>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" hidden></button>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <button class="mobile-nav-button" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="topbar-title"><span>Digitaldreamer_Admin</span><strong>Student workspace</strong></div>
+        <div class="topbar-actions">
+          <span class="topbar-user" id="topbarUser">Loading…</span>
+          <button class="text-button" id="logoutButton" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <div class="page-alert" id="pageAlert" role="status" aria-live="polite" hidden></div>
+        <section class="portal-view is-visible" id="view-overview" aria-labelledby="overviewTitle">
+          <div class="page-heading">
+            <div><p class="eyebrow">STUDENT WORKSPACE</p><h1 id="overviewTitle">Welcome, <span id="welcomeName">there</span></h1><p>Your account, SIWES activity and learning information.</p></div>
+            <span class="status-badge status-active" id="accountStatus">Account active</span>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card"><span class="summary-icon icon-blue">▤</span><div><p>SIWES applications</p><strong id="siwesCount">—</strong></div><small>Your submitted applications</small></article>
+            <article class="summary-card"><span class="summary-icon icon-amber">▣</span><div><p>My courses</p><strong id="courseCount">0</strong></div><small>Approved, active or completed courses</small></article>
+            <article class="summary-card"><span class="summary-icon icon-green">✦</span><div><p>Practice exams</p><strong id="examCount">0</strong></div><small>Progress tracking not available yet</small></article>
+          </div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Recent SIWES activity</h2><p>Status updates from your own applications.</p></div><button class="subtle-button" type="button" data-open-view="siwes">View SIWES</button></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Reference</th><th>Institution</th><th>Status</th><th>Submitted</th></tr></thead><tbody id="recentSiwesRows"><tr><td colspan="4" class="table-message">Loading your applications…</td></tr></tbody></table>
+            </div>
+            <p class="empty-message" id="recentSiwesEmpty" hidden>No SIWES applications have been submitted from this account.</p>
+          </section>
+        </section>
+
+        <section class="portal-view" id="view-available-training" aria-labelledby="trainingTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">LEARNING</p><h1 id="trainingTitle">Available training</h1><p>Published programmes and courses. Enrolment requests are checked against current registration windows.</p></div></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Training programmes</h2><p>Published programmes from the training team.</p></div></div>
+            <div class="training-card-grid" id="programmeCards"></div>
+            <p class="empty-message" id="programmeEmpty" hidden>No published training programmes are available right now.</p>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Available courses</h2><p>Request enrolment for a course. Requests are not payments or confirmed places.</p></div></div>
+            <div class="training-card-grid" id="availableCourseCards"></div>
+            <p class="empty-message" id="availableCourseEmpty" hidden>No published courses are available right now.</p>
+          </section>
+        </section>
+
+        <section class="portal-view" id="view-my-courses" aria-labelledby="myCoursesTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">LEARNING</p><h1 id="myCoursesTitle">My courses</h1><p>Track enrolment decisions and open courses assigned to your account.</p></div></div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table><thead><tr><th>Course</th><th>Programme</th><th>Status</th><th>Requested</th><th></th></tr></thead><tbody id="myCourseRows"><tr><td colspan="5" class="table-message">Loading your courses…</td></tr></tbody></table>
+            </div>
+            <p class="empty-message" id="myCoursesEmpty" hidden>You have no course enrolments yet. Browse available training to request a place.</p>
+          </section>
+        </section>
+
+        <section class="portal-view" id="view-materials" aria-labelledby="materialsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">COURSE CONTENT</p><h1 id="materialsTitle">Course materials</h1><p>Materials are available only for approved, active or completed enrolments.</p></div></div>
+          <section class="panel">
+            <label class="course-picker">Choose a course
+              <select id="courseMaterialsSelect"><option value="">Select an enrolled course</option></select>
+            </label>
+            <div id="courseContent" class="lesson-content-list">
+              <div class="empty-state"><span class="empty-icon" aria-hidden="true">▧</span><h2>Select a course</h2><p>Approved course modules and lessons will appear here.</p></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="portal-view" id="view-schedule" aria-labelledby="scheduleTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">LEARNING</p><h1 id="scheduleTitle">Course schedule</h1><p>Sessions scheduled for courses you are approved to attend.</p></div></div>
+          <section class="panel">
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Instructor</th><th>Location / link</th><th>Status</th></tr></thead><tbody id="scheduleRows"><tr><td colspan="6" class="table-message">Loading your schedule…</td></tr></tbody></table></div>
+            <p class="empty-message" id="scheduleEmpty" hidden>No course sessions are scheduled for your enrolments.</p>
+          </section>
+        </section>
+
+        <section class="portal-view" id="view-attendance" aria-labelledby="attendanceTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">LEARNING RECORDS</p><h1 id="attendanceTitle">Attendance</h1><p>Attendance is recorded by authorized instructors or staff.</p></div></div>
+          <section class="panel">
+            <div class="table-wrap"><table><thead><tr><th>Date</th><th>Course</th><th>Attendance</th><th>Recorded</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="4" class="table-message">Loading attendance…</td></tr></tbody></table></div>
+            <p class="empty-message" id="attendanceEmpty" hidden>No attendance has been recorded for your courses yet.</p>
+          </section>
+        </section>
+
+        <section class="portal-view" id="view-progress" aria-labelledby="progressTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">LEARNING RECORDS</p><h1 id="progressTitle">Learning progress</h1><p>Progress percentages use recorded lessons and attendance only. Completion requires an administrative decision.</p></div></div>
+          <div class="progress-card-grid" id="progressCards"></div>
+          <p class="empty-message" id="progressEmpty" hidden>Learning progress will appear after you have an approved course enrolment and real lesson or attendance records.</p>
+        </section>
+
+        <section class="portal-view" id="view-siwes" aria-labelledby="siwesTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">INDUSTRIAL TRAINING</p><h1 id="siwesTitle">SIWES applications</h1><p>Submit an application and follow its recorded status.</p></div></div>
+          <div class="content-grid">
+            <section class="panel form-panel">
+              <div id="siwesInfoRequests" class="siwes-info-requests" hidden></div>
+              <section id="siwesUpdatePanel" class="panel siwes-update-panel" hidden>
+                <div class="panel-heading"><div><h2>Respond to information request</h2><p>Update your details and resubmit for review.</p></div><button id="cancelSiwesUpdate" class="subtle-button" type="button">Cancel</button></div>
+                <form id="siwesUpdateForm" class="portal-form">
+                  <label>Institution<input name="institution" maxlength="180" required></label>
+                  <label>Department<input name="department" maxlength="180" required></label>
+                  <label>Course of study<input name="course_of_study" maxlength="180" required></label>
+                  <label>Duration
+                    <select name="duration_months" required>
+                      <option value="">Select months</option>
+                      <option value="3">3 months</option>
+                      <option value="6">6 months</option>
+                      <option value="12">12 months</option>
+                    </select>
+                  </label>
+                  <div class="form-grid">
+                    <label>Start date<input name="start_date" type="date" required></label>
+                    <label>End date<input name="end_date" type="date" required></label>
+                  </div>
+                  <label>Training interests<textarea name="training_interests" rows="4" maxlength="5000" required></textarea></label>
+                  <p class="inline-message" id="siwesUpdateMessage" role="status" aria-live="polite"></p>
+                  <button class="primary-button" type="submit">Update application</button>
+                </form>
+              </section>
+              <div class="panel-heading"><div><h2>New application</h2><p>Complete the details for review.</p></div></div>
+              <form id="siwesForm" class="portal-form">
+                <label>Institution<input name="institution" maxlength="180" required></label>
+                <label>Department<input name="department" maxlength="180" required></label>
+                <label>Course of study<input name="course_of_study" maxlength="180" required></label>
+                <label>Duration
+                  <select name="duration_months" required>
+                    <option value="">Select months</option>
+                    <option value="3">3 months</option>
+                    <option value="6">6 months</option>
+                    <option value="12">12 months</option>
+                  </select>
+                </label>
+                <div class="form-grid">
+                  <label>Start date<input name="start_date" type="date" required></label>
+                  <label>End date<input name="end_date" type="date" required></label>
+                </div>
+                <label>Training interests<textarea name="training_interests" rows="4" maxlength="5000" required></textarea></label>
+                <p class="inline-message" id="siwesMessage" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Submit application</button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><h2>Your application history</h2><p>Only applications belonging to your account are shown.</p></div></div>
+              <div class="table-wrap">
+                <table><thead><tr><th>Reference</th><th>Institution</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody id="siwesRows"><tr><td colspan="5" class="table-message">Loading your applications…</td></tr></tbody></table>
+              </div>
+              <p class="empty-message" id="siwesEmpty" hidden>No SIWES applications have been submitted yet.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="portal-view" id="view-certifications" aria-labelledby="certificationsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">CERTIFICATION PREPARATION</p><h1 id="certificationsTitle">Learning pathways</h1><p>Preparation topics are shown for information; personal progress is not yet tracked.</p></div></div>
+          <div class="pathway-grid">
+            <article class="pathway-card"><span class="pathway-mark">MS</span><h2>Microsoft</h2><p>Microsoft certification preparation information.</p><span class="pathway-status">Progress not available</span></article>
+            <article class="pathway-card"><span class="pathway-mark">GH</span><h2>GitHub</h2><p>GitHub certification preparation information.</p><span class="pathway-status">Progress not available</span></article>
+            <article class="pathway-card"><span class="pathway-mark">KD</span><h2>Kubernetes &amp; DevOps</h2><p>Cloud-native and DevOps preparation information.</p><span class="pathway-status">Progress not available</span></article>
+          </div>
+          <p class="disclaimer">Digitaldreamer_Admin provides preparation information only. Official certifications are issued by their respective certification bodies. Practice exam history and learning progress are not available in the current system.</p>
+        </section>
+
+        <section class="portal-view" id="view-settings" aria-labelledby="settingsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">ACCOUNT</p><h1 id="settingsTitle">Profile &amp; security</h1><p>Update your student details and manage your sign-in password.</p></div></div>
+          <div class="content-grid settings-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><h2>Student profile</h2><p>Your account and training details.</p></div></div>
+              <form id="profileForm" class="portal-form">
+                <div class="form-grid">
+                  <label>First name<input name="first_name" maxlength="150" required></label>
+                  <label>Last name<input name="last_name" maxlength="150" required></label>
+                </div>
+                <label>Email address<input name="email" type="email" maxlength="254" required></label>
+                <label>Phone number<input name="phone" type="tel" maxlength="30"></label>
+                <label>Institution<input name="institution" maxlength="180"></label>
+                <label>Department<input name="department" maxlength="180"></label>
+                <label>Course of study<input name="course_of_study" maxlength="180"></label>
+                <label>Training interests<textarea name="training_interests" rows="3" maxlength="5000"></textarea></label>
+                <p class="inline-message" id="profileMessage" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Save profile</button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><h2>Change password</h2><p>Use your current password to set a new one.</p></div></div>
+              <form id="passwordForm" class="portal-form">
+                <label>Current password<input name="current_password" type="password" autocomplete="current-password" required></label>
+                <label>New password<input name="new_password" type="password" autocomplete="new-password" minlength="8" required></label>
+                <label>Confirm new password<input name="confirm_new_password" type="password" autocomplete="new-password" minlength="8" required></label>
+                <p class="inline-message" id="passwordMessage" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Update password</button>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="portal.js"></script>
+</body>
+</html>

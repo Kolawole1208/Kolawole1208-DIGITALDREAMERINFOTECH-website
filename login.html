@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102B50">
+  <title>Sign in | Digitaldreamer_Admin</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-intro">
+      <a class="portal-brand portal-brand-light" href="index.html" aria-label="Digitaldreamer_Admin home">
+        <span class="portal-brand-icon" aria-hidden="true">D</span>
+        <span><strong>Digitaldreamer_Admin</strong><small>Technology &amp; Digital Solutions</small></span>
+      </a>
+      <div class="auth-intro-copy">
+        <p class="eyebrow">CUSTOMER &amp; STUDENT ACCESS</p>
+        <h1>Your work and learning, in one place.</h1>
+        <p>Sign in to manage your enquiries, account details and available training records.</p>
+      </div>
+      <a class="auth-home-link" href="index.html">← Back to the public website</a>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="authTitle">
+      <div class="auth-panel-inner">
+        <div class="auth-heading">
+          <p class="eyebrow">DIGITALDREAMER_ADMIN PORTAL</p>
+          <h2 id="authTitle">Welcome back</h2>
+          <p>Sign in or create a Customer or Student account.</p>
+        </div>
+        <div class="auth-switch" role="tablist" aria-label="Account options">
+          <button type="button" class="auth-tab is-active" id="showLogin" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="auth-tab" id="showRegister" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <p class="form-message" id="authMessage" role="status" aria-live="polite"></p>
+
+        <form id="loginForm" class="auth-form">
+          <label>Email or username
+            <input name="identifier" type="text" autocomplete="username" required>
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="primary-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+
+        <form id="registerForm" class="auth-form" hidden>
+          <div class="form-grid">
+            <label>First name
+              <input name="first_name" autocomplete="given-name" maxlength="150" required>
+            </label>
+            <label>Last name
+              <input name="last_name" autocomplete="family-name" maxlength="150" required>
+            </label>
+          </div>
+          <label>Username
+            <input name="username" autocomplete="username" minlength="3" maxlength="150" required>
+          </label>
+          <label>Email address
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label>Account type
+            <select name="role" required>
+              <option value="customer">Customer</option>
+              <option value="student">Student</option>
+            </select>
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <small>Use a unique password. Additional password checks apply.</small>
+          </label>
+          <button class="primary-button" type="submit">Create account <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-note">Administrator, Instructor and Staff accounts are created by an authorized administrator.</p>
+      </div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

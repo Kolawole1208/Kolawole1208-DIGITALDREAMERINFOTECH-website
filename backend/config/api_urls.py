@@ -1,0 +1,133 @@
+from django.urls import include, path
+
+from apps.accounts.views import (
+    ChangePasswordView,
+    CSRFTokenView,
+    CurrentAccountView,
+    CustomerDashboardView,
+    CustomerEnquiryListCreateView,
+    CustomerPortalProfileView,
+    CustomerQuotationListView,
+    LoginView,
+    LogoutView,
+    PortalProfileView,
+    QuotationRequestDetailView,
+    QuotationRequestListCreateView,
+    QuotationRequestStatusView,
+    RegisterView,
+    SIWESApplicationListCreateView,
+    SIWESApplicationApplicantUpdateView,
+    SIWESApplicationStatusView,
+    SIWESPlacementDetailView,
+    SIWESPlacementListCreateView,
+    SIWESPlacementProgressView,
+    StudentCertificationPreparationView,
+    StudentDashboardView,
+    StudentPortalProfileView,
+    StudentTrainingView,
+)
+
+urlpatterns = [
+    path("training/", include("apps.training.urls")),
+    path("auth/csrf/", CSRFTokenView.as_view(), name="auth-csrf"),
+    path("auth/register/", RegisterView.as_view(), name="auth-register"),
+    path("auth/login/", LoginView.as_view(), name="auth-login"),
+    path("auth/logout/", LogoutView.as_view(), name="auth-logout"),
+    path("auth/me/", CurrentAccountView.as_view(), name="auth-me"),
+    path(
+        "auth/change-password/",
+        ChangePasswordView.as_view(),
+        name="auth-change-password",
+    ),
+    path("accounts/csrf/", CSRFTokenView.as_view(), name="account-csrf"),
+    path("accounts/register/", RegisterView.as_view(), name="account-register"),
+    path("accounts/login/", LoginView.as_view(), name="account-login"),
+    path("accounts/logout/", LogoutView.as_view(), name="account-logout"),
+    path("accounts/me/", CurrentAccountView.as_view(), name="account-me"),
+    path("portal/profile/", PortalProfileView.as_view(), name="portal-profile"),
+    path(
+        "portal/customer/dashboard/",
+        CustomerDashboardView.as_view(),
+        name="customer-portal-dashboard",
+    ),
+    path(
+        "portal/customer/profile/",
+        CustomerPortalProfileView.as_view(),
+        name="customer-portal-profile",
+    ),
+    path(
+        "portal/customer/enquiries/",
+        CustomerEnquiryListCreateView.as_view(),
+        name="customer-portal-enquiries",
+    ),
+    path(
+        "portal/customer/quotations/",
+        CustomerQuotationListView.as_view(),
+        name="customer-portal-quotations",
+    ),
+    path(
+        "portal/student/dashboard/",
+        StudentDashboardView.as_view(),
+        name="student-portal-dashboard",
+    ),
+    path(
+        "portal/student/profile/",
+        StudentPortalProfileView.as_view(),
+        name="student-portal-profile",
+    ),
+    path(
+        "portal/student/training/",
+        StudentTrainingView.as_view(),
+        name="student-portal-training",
+    ),
+    path(
+        "portal/student/certification-preparation/",
+        StudentCertificationPreparationView.as_view(),
+        name="student-certification-preparation",
+    ),
+    path(
+        "portal/siwes-applications/",
+        SIWESApplicationListCreateView.as_view(),
+        name="portal-siwes-applications",
+    ),
+    path(
+        "portal/siwes-applications/<slug:reference>/status/",
+        SIWESApplicationStatusView.as_view(),
+        name="portal-siwes-application-status",
+    ),
+    path(
+        "portal/siwes-applications/<slug:reference>/",
+        SIWESApplicationApplicantUpdateView.as_view(),
+        name="portal-siwes-application-update",
+    ),
+    path(
+        "portal/siwes-placements/",
+        SIWESPlacementListCreateView.as_view(),
+        name="portal-siwes-placements",
+    ),
+    path(
+        "portal/siwes-placements/<int:pk>/",
+        SIWESPlacementDetailView.as_view(),
+        name="portal-siwes-placement-detail",
+    ),
+    path(
+        "portal/siwes-placements/<int:pk>/updates/",
+        SIWESPlacementProgressView.as_view(),
+        name="portal-siwes-placement-progress",
+    ),
+    path(
+        "quotations/",
+        QuotationRequestListCreateView.as_view(),
+        name="quotation-list-create",
+    ),
+    path(
+        "quotations/<slug:reference>/",
+        QuotationRequestDetailView.as_view(),
+        name="quotation-detail",
+    ),
+    path(
+        "quotations/<slug:reference>/status/",
+        QuotationRequestStatusView.as_view(),
+        name="quotation-status",
+    ),
+]

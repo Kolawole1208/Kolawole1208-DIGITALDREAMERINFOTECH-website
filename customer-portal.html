@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102B50">
+  <title>Customer Portal | Digitaldreamer_Admin</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-page" data-portal="customer">
+  <div class="portal-layout">
+    <aside class="portal-sidebar" id="portalSidebar">
+      <a class="portal-brand" href="index.html" aria-label="Digitaldreamer_Admin home">
+        <span class="portal-brand-icon" aria-hidden="true">D</span>
+        <span><strong>Digitaldreamer_Admin</strong><small>Customer portal</small></span>
+      </a>
+      <nav class="portal-nav" aria-label="Customer portal navigation">
+        <p class="nav-caption">WORKSPACE</p>
+        <button type="button" class="portal-nav-link is-active" data-view="overview"><span>◫</span> Overview</button>
+        <button type="button" class="portal-nav-link" data-view="enquiries"><span>✉</span> Enquiries</button>
+        <button type="button" class="portal-nav-link" data-view="quotations"><span>▤</span> Quotations</button>
+        <p class="nav-caption nav-caption-spaced">ACCOUNT</p>
+        <button type="button" class="portal-nav-link" data-view="settings"><span>⚙</span> Profile &amp; security</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="sidebar-avatar" id="sidebarInitials">C</span>
+        <span class="sidebar-account"><strong id="sidebarName">Loading account</strong><small>Customer</small></span>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" hidden></button>
+
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <button class="mobile-nav-button" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="topbar-title"><span>Digitaldreamer_Admin</span><strong>Customer workspace</strong></div>
+        <div class="topbar-actions">
+          <span class="topbar-user" id="topbarUser">Loading…</span>
+          <button class="text-button" id="logoutButton" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="portal-content">
+        <div class="page-alert" id="pageAlert" role="status" aria-live="polite" hidden></div>
+        <section class="portal-view is-visible" id="view-overview" aria-labelledby="overviewTitle">
+          <div class="page-heading">
+            <div><p class="eyebrow">CUSTOMER WORKSPACE</p><h1 id="overviewTitle">Welcome, <span id="welcomeName">there</span></h1><p>Keep track of your requests and account details.</p></div>
+            <span class="status-badge status-active" id="accountStatus">Account active</span>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card"><span class="summary-icon icon-blue">✉</span><div><p>Enquiry requests</p><strong id="enquiryCount">—</strong></div><small>Submitted through your account</small></article>
+            <article class="summary-card"><span class="summary-icon icon-amber">◷</span><div><p>Awaiting review</p><strong id="awaitingCount">—</strong></div><small>New or under review</small></article>
+            <article class="summary-card"><span class="summary-icon icon-green">▤</span><div><p>Quotation updates</p><strong id="quotationCount">—</strong></div><small>Requests with an updated status</small></article>
+          </div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Recent activity</h2><p>Based on your saved enquiry and quotation requests.</p></div><button class="subtle-button" type="button" data-open-view="enquiries">View enquiries</button></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Reference</th><th>Subject</th><th>Status</th><th>Date</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="table-message">Loading your activity…</td></tr></tbody></table>
+            </div>
+            <p class="empty-message" id="recentEmpty" hidden>No account activity yet. Submit an enquiry to get started.</p>
+          </section>
+        </section>
+
+        <section class="portal-view" id="view-enquiries" aria-labelledby="enquiriesTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">SERVICE REQUESTS</p><h1 id="enquiriesTitle">Your enquiries</h1><p>Submit a request and track its status from your account.</p></div></div>
+          <div class="content-grid">
+            <section class="panel form-panel">
+              <div class="panel-heading"><div><h2>New enquiry</h2><p>Your request is saved to your account.</p></div></div>
+              <form id="enquiryForm" class="portal-form">
+                <label>Service category
+                  <select name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="it_solutions">IT Solutions</option>
+                    <option value="web_development">Web Development</option>
+                    <option value="cloud_devops">Cloud and DevOps</option>
+                    <option value="ai_automation">AI and Automation</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label>Subject
+                  <input name="service" maxlength="180" required placeholder="What do you need help with?">
+                </label>
+                <label>Phone number
+                  <input name="phone" type="tel" maxlength="30" required>
+                </label>
+                <label>Message
+                  <textarea name="requirements" rows="5" maxlength="5000" required placeholder="Describe your requirements"></textarea>
+                </label>
+                <p class="inline-message" id="enquiryMessage" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Submit enquiry <span aria-hidden="true">→</span></button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><h2>Enquiry history</h2><p>Only requests linked to your account appear here.</p></div></div>
+              <div class="table-wrap">
+                <table><thead><tr><th>Reference</th><th>Subject</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody id="enquiryRows"><tr><td colspan="5" class="table-message">Loading your enquiries…</td></tr></tbody></table>
+              </div>
+              <p class="empty-message" id="enquiryEmpty" hidden>You have no enquiries yet.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="portal-view" id="view-quotations" aria-labelledby="quotationsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">REQUEST TRACKING</p><h1 id="quotationsTitle">Quotation updates</h1><p>Review request references whose status has been updated.</p></div></div>
+          <div class="notice-card"><span aria-hidden="true">i</span><p>This portal shows stored request status and details. Pricing and formal quotation documents are not stored in the current system.</p></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Your quotation requests</h2><p>These are records associated with your signed-in account.</p></div></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Reference</th><th>Subject</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody id="quotationRows"><tr><td colspan="5" class="table-message">Loading quotation updates…</td></tr></tbody></table>
+            </div>
+            <p class="empty-message" id="quotationEmpty" hidden>No quotation status updates are available yet. New requests appear in Enquiries.</p>
+          </section>
+        </section>
+
+        <section class="portal-view" id="view-settings" aria-labelledby="settingsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">ACCOUNT</p><h1 id="settingsTitle">Profile &amp; security</h1><p>Update your details and manage your sign-in password.</p></div></div>
+          <div class="content-grid settings-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><h2>Personal details</h2><p>Your account profile.</p></div></div>
+              <form id="profileForm" class="portal-form">
+                <div class="form-grid">
+                  <label>First name<input name="first_name" maxlength="150" required></label>
+                  <label>Last name<input name="last_name" maxlength="150" required></label>
+                </div>
+                <label>Email address<input name="email" type="email" maxlength="254" required></label>
+                <label>Phone number<input name="phone" type="tel" maxlength="30"></label>
+                <label>Organization <span class="optional-label">Optional</span><input name="organization" maxlength="180"></label>
+                <p class="inline-message" id="profileMessage" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Save profile</button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><h2>Change password</h2><p>Use your current password to set a new one.</p></div></div>
+              <form id="passwordForm" class="portal-form">
+                <label>Current password<input name="current_password" type="password" autocomplete="current-password" required></label>
+                <label>New password<input name="new_password" type="password" autocomplete="new-password" minlength="8" required></label>
+                <label>Confirm new password<input name="confirm_new_password" type="password" autocomplete="new-password" minlength="8" required></label>
+                <p class="inline-message" id="passwordMessage" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Update password</button>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="detail-dialog" id="recordDialog">
+    <div class="dialog-heading"><div><p class="eyebrow">REQUEST DETAILS</p><h2 id="dialogTitle">Request</h2></div><button type="button" class="icon-button" id="closeDialog" aria-label="Close details">×</button></div>
+    <dl id="dialogDetails"></dl>
+  </dialog>
+  <script src="portal.js"></script>
+</body>
+</html>
