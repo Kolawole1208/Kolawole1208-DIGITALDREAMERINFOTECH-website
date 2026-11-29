@@ -1055,7 +1055,11 @@ async function initializePortal() {
         ? "customer-portal.html"
         : data.role === "student"
           ? "student-portal.html"
-          : "";
+          : data.role === "instructor"
+            ? "instructor-portal.html"
+            : data.role === "staff"
+              ? "staff-portal.html"
+              : "";
       window.location.replace(otherPortal || "login.html?unavailable=1");
       return;
     }

@@ -14,7 +14,9 @@ backend/
 │   │   ├── models.py
 │   │   ├── permissions.py
 │   │   ├── serializers.py
+│   │   ├── staff_views.py
 │   │   ├── test_api.py
+│   │   ├── test_staff_portal.py
 │   │   ├── tests.py
 │   │   └── views.py
 │   └── training/
@@ -219,7 +221,8 @@ the request/confirm reset flow.
 - **Instructor / Staff:** accounts are created by an authorized administrator.
   Their base role does not grant student, customer, or administrator access.
   Training attendance/progress and SIWES placement access is limited to
-  explicitly assigned courses or placements.
+  explicitly assigned courses or placements. Staff operational APIs also
+  require their corresponding Django model permissions.
 
 Role checks and ownership checks are enforced by the backend, not by frontend
 visibility. The API does not expose password hashes, Django permission fields,
@@ -306,11 +309,74 @@ administrator publishes real programmes and courses.
 - `GET /training/lessons/documents/<file>` — private course PDF download;
   access is authenticated and ownership/assignment checked.
 
-Assigned instructors/staff can use the instructor attendance and progress
-routes in `apps/training/urls.py`; each write is limited to an explicit course
-assignment and the corresponding permission flag. Course completion remains an
-administrative decision and is allowed only after real lesson-completion
-records exist. No example training or SIWES records are created.
+#### Instructor portal
+
+Open `http://127.0.0.1:4173/instructor-portal.html` with an active Instructor
+account. An administrator must assign the account to a course through Django
+admin before the instructor can see its students or content.
+
+- `GET /training/instructor/dashboard/` — assignment-scoped course summaries,
+  upcoming sessions, actual recent activity and attendance follow-up.
+- `GET /training/instructor/students/` and
+  `GET /training/instructor/schedules/` — students with access-eligible
+  enrolments and schedules belonging only to assigned courses.
+- `GET/POST /training/instructor/courses/<id>/modules/` and
+  `GET/PATCH /training/instructor/modules/<id>/` — manage modules only in
+  assigned courses.
+- `GET/POST /training/instructor/modules/<id>/lessons/` and
+  `GET/PATCH /training/instructor/lessons/<id>/` — manage lesson content;
+  document uploads are validated private PDFs.
+- `GET /training/instructor/attendance/<schedule_id>/` — view records for an
+  assigned course. `POST` to the same route requires
+  `CourseAssignment.can_manage_attendance`.
+- `GET/POST /training/instructor/progress/` — view actual lesson progress;
+  updates require `CourseAssignment.can_manage_progress`.
+
+The instructor portal also uses the existing `/auth/me/`,
+`/auth/change-password/`, and `/auth/logout/` endpoints for profile, password
+and session management. Course completion remains an administrative decision
+and is permitted only after real lesson-completion records exist.
+
+#### Staff portal and permissions
+
+Open `http://127.0.0.1:4173/staff-portal.html` with an active Staff account.
+The dashboard returns only summary data for permissions assigned to that user.
+Create Staff accounts through Django admin and grant only the needed model
+permissions, either directly or through a Django group. The user admin exposes
+groups and user permissions without exposing the superuser flag.
+
+Staff API paths use the `/api/v1/staff/` prefix:
+
+- `GET /dashboard/` and `GET /reports/` — permission-scoped counts, activity
+  and aggregate operational reports.
+- `GET /students/`, `GET /courses/`, `GET /supervisors/` — student profile,
+  course and supervisor lists, each requiring the matching view permission.
+- `GET /enrolments/` requires `training.view_enrolment`; `PATCH
+  /enrolments/<id>/status/` requires both view and
+  `training.change_enrolment`. Workflow transitions and capacity checks are
+  enforced by the existing training service.
+- `GET /siwes/applications/` requires `accounts.view_siwesapplication`;
+  `PATCH /siwes/applications/<reference>/status/` also requires
+  `accounts.review_siwes_applications` and uses the existing SIWES transition
+  service.
+- `GET/POST /siwes/placements/` requires
+  `accounts.view_siwesplacement` / `accounts.add_siwesplacement`.
+  `GET/PATCH /siwes/placements/<id>/` requires view, and updates also require
+  `accounts.change_siwesplacement`.
+- `GET/POST /schedules/` requires `training.view_trainingschedule` /
+  `training.add_trainingschedule`; `GET/PATCH /schedules/<id>/` requires view,
+  with `training.change_trainingschedule` additionally required for updates.
+- `training.view_attendancerecord` enables attendance summary/report access.
+
+Relevant permission codenames are Django-generated model permissions for
+`accounts.User`, `accounts.SIWESApplication`, `accounts.SIWESPlacement`,
+`training.Course`, `training.Enrolment`, `training.TrainingSchedule` and
+`training.AttendanceRecord`, plus the custom `accounts.review_siwes_applications`
+permission. Assign only the capabilities needed for the staff member's work.
+Staff-role accounts do not gain Django admin or platform-administrator rights.
+All protected writes continue to use session authentication and CSRF.
+
+No example training or SIWES records are created.
 
 ### Quotations
 
@@ -372,14 +438,18 @@ current-user profile updates, password changes, user-admin permissions,
 customer/student portal role boundaries, owner-scoped enquiry/quotation/SIWES
 data, enrolment ownership, capacity and duplicate checks, published training
 visibility, course-content authorization, attendance/progress ownership,
-SIWES placement transitions, and PDF validation.
+SIWES placement transitions, PDF validation, instructor assignment scoping,
+instructor material/attendance/progress permissions, staff model-permission
+boundaries, staff enrolment/SIWES workflows and schedule/placement operations.
 
-## Not implemented yet
+## Remaining limitations
 
-Instructor/staff dashboards, certification progress, profile-image uploads,
+Certification-progress tracking and practice exams, profile-image uploads,
 products, inventory, orders, payments, email notifications/password reset,
-audit logs, production monitoring and deployment remain future work. No
-payment processing, fake dashboards or fake email delivery is present.
-Production still requires real HTTPS origins, secure secret/database
-configuration, and a configured email provider before password reset is
-implemented.
+audit logs, production monitoring and deployment are not implemented. The
+instructor and staff portals display empty states until real training, schedule,
+attendance, SIWES and enrolment records exist and the relevant accounts receive
+their assignments or permissions. No payment processing, fake dashboard data
+or fake email delivery is present. Production still requires real HTTPS
+origins, secure secret/database configuration, and a configured email provider
+before password reset is implemented.

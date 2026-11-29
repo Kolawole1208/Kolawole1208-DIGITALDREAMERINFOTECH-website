@@ -65,6 +65,8 @@ async function apiRequest(path, { method = "GET", body, csrfToken } = {}) {
 function portalForRole(role) {
   if (role === "customer") return "customer-portal.html";
   if (role === "student") return "student-portal.html";
+  if (role === "instructor") return "instructor-portal.html";
+  if (role === "staff") return "staff-portal.html";
   if (role === "administrator") return `${apiOrigin}/admin/`;
   return "";
 }
@@ -106,7 +108,7 @@ loginForm.addEventListener("submit", async event => {
     });
     const destination = portalForRole(result.user.role);
     if (!destination) {
-      showAuthMessage("This portal is for Customer and Student accounts. Contact an administrator for access.");
+      showAuthMessage("This account role does not have a portal. Contact an administrator for access.");
       return;
     }
     window.location.assign(destination);

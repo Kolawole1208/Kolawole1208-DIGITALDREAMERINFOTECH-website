@@ -1,3 +1,4 @@
+from django.db.models import Count, Q
 from django.db import transaction
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
@@ -40,6 +41,8 @@ from .serializers import (
     EnrolmentSerializer,
     EnrolmentStatusSerializer,
     InstructorLessonProgressInputSerializer,
+    InstructorCourseSerializer,
+    InstructorEnrolmentSerializer,
     LessonManagementSerializer,
     LessonProgressSerializer,
     LessonProgressUpdateSerializer,
@@ -69,6 +72,25 @@ def published_courses():
         programme__is_published=True,
         programme__archived_at__isnull=True,
     ).select_related("programme").prefetch_related("assignments__user")
+
+
+def instructor_course_queryset(user):
+    if is_platform_administrator(user):
+        return Course.objects.all()
+    if user.role != User.Role.INSTRUCTOR:
+        raise PermissionDenied("Only instructors can use the instructor portal.")
+    return Course.objects.filter(assignments__user=user)
+
+
+def instructor_course_or_404(user, course_id):
+    if is_platform_administrator(user):
+        return get_object_or_404(Course, pk=course_id)
+    if user.role != User.Role.INSTRUCTOR:
+        raise PermissionDenied("Only instructors can manage assigned course materials.")
+    return get_object_or_404(
+        Course.objects.filter(assignments__user=user),
+        pk=course_id,
+    )
 
 
 class ProgrammeListView(generics.ListAPIView):
@@ -291,7 +313,7 @@ class StudentLessonProgressListView(generics.ListAPIView):
 
 class AssignedCourseListView(generics.ListAPIView):
     permission_classes = [IsTrainingUser]
-    serializer_class = CourseListSerializer
+    serializer_class = InstructorCourseSerializer
 
     def get_queryset(self):
         user = self.request.user
@@ -304,6 +326,294 @@ class AssignedCourseListView(generics.ListAPIView):
         return Course.objects.filter(assignments__user=user).select_related(
             "programme"
         ).prefetch_related("assignments__user")
+
+
+class InstructorDashboardView(APIView):
+    permission_classes = [IsTrainingUser]
+
+    def get(self, request):
+        courses = list(
+            instructor_course_queryset(request.user)
+            .select_related("programme")
+            .prefetch_related("assignments__user")
+            .annotate(
+                enrolled_students=Count(
+                    "enrolments__student_id",
+                    filter=Q(enrolments__status__in=COURSE_ACCESS_STATUSES),
+                    distinct=True,
+                ),
+                completed_students=Count(
+                    "enrolments__student_id",
+                    filter=Q(enrolments__status=Enrolment.Status.COMPLETED),
+                    distinct=True,
+                ),
+                lesson_progress_records=Count(
+                    "enrolments__lesson_progress__pk",
+                    filter=Q(enrolments__status__in=COURSE_ACCESS_STATUSES),
+                    distinct=True,
+                ),
+                completed_lessons=Count(
+                    "enrolments__lesson_progress__pk",
+                    filter=(
+                        Q(enrolments__status__in=COURSE_ACCESS_STATUSES)
+                        & Q(
+                            enrolments__lesson_progress__status=LessonProgress.Status.COMPLETED
+                        )
+                    ),
+                    distinct=True,
+                ),
+                attendance_records=Count(
+                    "enrolments__attendance_records__pk",
+                    filter=Q(enrolments__status__in=COURSE_ACCESS_STATUSES),
+                    distinct=True,
+                ),
+            )
+        )
+        course_ids = [course.pk for course in courses]
+        today = timezone.localdate()
+        upcoming_queryset = TrainingSchedule.objects.filter(
+            course_id__in=course_ids,
+            date__gte=today,
+            status=TrainingSchedule.Status.SCHEDULED,
+        )
+        upcoming_count = upcoming_queryset.count()
+        upcoming = upcoming_queryset.select_related("course", "instructor")[:10]
+        attendance_attention = list(
+            TrainingSchedule.objects.filter(
+                course_id__in=course_ids,
+                date__lt=today,
+                status=TrainingSchedule.Status.SCHEDULED,
+            )
+            .select_related("course")
+            .annotate(
+                expected_students=Count(
+                    "course__enrolments__student_id",
+                    filter=Q(
+                        course__enrolments__status__in=COURSE_ACCESS_STATUSES
+                    ),
+                    distinct=True,
+                ),
+                recorded_students=Count(
+                    "attendance_records__enrolment_id",
+                    filter=Q(
+                        attendance_records__enrolment__status__in=COURSE_ACCESS_STATUSES
+                    ),
+                    distinct=True,
+                ),
+            )
+            .order_by("-date", "-start_time")[:20]
+        )
+        attention_rows = [
+            {
+                "schedule_id": schedule.pk,
+                "course_title": schedule.course.title,
+                "date": schedule.date,
+                "missing_students": max(
+                    schedule.expected_students - schedule.recorded_students,
+                    0,
+                ),
+            }
+            for schedule in attendance_attention
+            if schedule.expected_students > schedule.recorded_students
+        ]
+
+        recent_activity = []
+        attendance = (
+            AttendanceRecord.objects.filter(schedule__course_id__in=course_ids)
+            .select_related("schedule__course", "enrolment__student")
+            .order_by("-updated_at")[:5]
+        )
+        for record in attendance:
+            recent_activity.append(
+                {
+                    "kind": "attendance",
+                    "course": record.schedule.course.title,
+                    "student": (
+                        record.enrolment.student.get_full_name()
+                        or record.enrolment.student.username
+                    ),
+                    "detail": record.get_status_display(),
+                    "date": record.updated_at,
+                }
+            )
+        progress = (
+            LessonProgress.objects.filter(
+                lesson__module__course_id__in=course_ids,
+                enrolment__status__in=COURSE_ACCESS_STATUSES,
+            )
+            .select_related(
+                "lesson__module__course",
+                "enrolment__student",
+            )
+            .order_by("-updated_at")[:5]
+        )
+        for record in progress:
+            recent_activity.append(
+                {
+                    "kind": "lesson progress",
+                    "course": record.lesson.module.course.title,
+                    "student": (
+                        record.enrolment.student.get_full_name()
+                        or record.enrolment.student.username
+                    ),
+                    "detail": record.get_status_display(),
+                    "date": record.updated_at,
+                }
+            )
+        recent_activity.sort(key=lambda activity: activity["date"], reverse=True)
+
+        return Response(
+            {
+                "summary": {
+                    "assigned_courses": len(courses),
+                    "enrolled_students": Enrolment.objects.filter(
+                        course_id__in=course_ids,
+                        status__in=COURSE_ACCESS_STATUSES,
+                    )
+                    .values("student_id")
+                    .distinct()
+                    .count(),
+                    "upcoming_classes": upcoming_count,
+                    "attendance_needing_attention": sum(
+                        row["missing_students"] for row in attention_rows
+                    ),
+                },
+                "courses": InstructorCourseSerializer(
+                    courses,
+                    many=True,
+                    context={"request": request},
+                ).data,
+                "course_progress": [
+                    {
+                        "course_id": course.pk,
+                        "course_title": course.title,
+                        "enrolled_students": course.enrolled_students,
+                        "completed_students": course.completed_students,
+                        "lesson_progress_records": course.lesson_progress_records,
+                        "completed_lessons": course.completed_lessons,
+                        "attendance_records": course.attendance_records,
+                    }
+                    for course in courses
+                ],
+                "upcoming_classes": TrainingScheduleSerializer(
+                    upcoming,
+                    many=True,
+                    context={"request": request},
+                ).data,
+                "attendance_attention": attention_rows,
+                "recent_activity": recent_activity[:5],
+            }
+        )
+
+
+class InstructorStudentListView(generics.ListAPIView):
+    permission_classes = [IsTrainingUser]
+    serializer_class = InstructorEnrolmentSerializer
+
+    def get_queryset(self):
+        user = self.request.user
+        courses = instructor_course_queryset(user)
+        queryset = Enrolment.objects.filter(
+            course__in=courses,
+            status__in=COURSE_ACCESS_STATUSES,
+        ).select_related(
+            "course",
+            "student",
+            "student__student_profile",
+        )
+        course_slug = self.request.query_params.get("course")
+        search = self.request.query_params.get("search", "").strip()
+        if course_slug:
+            queryset = queryset.filter(course__slug=course_slug)
+        if search:
+            queryset = queryset.filter(
+                Q(student__username__icontains=search)
+                | Q(student__first_name__icontains=search)
+                | Q(student__last_name__icontains=search)
+                | Q(student__email__icontains=search)
+            )
+        return queryset
+
+
+class InstructorScheduleListView(generics.ListAPIView):
+    permission_classes = [IsTrainingUser]
+    serializer_class = TrainingScheduleSerializer
+
+    def get_queryset(self):
+        courses = instructor_course_queryset(self.request.user)
+        return TrainingSchedule.objects.filter(course__in=courses).select_related(
+            "course",
+            "instructor",
+        )
+
+
+class InstructorModuleListCreateView(generics.ListCreateAPIView):
+    permission_classes = [IsTrainingUser]
+    serializer_class = CourseModuleManagementSerializer
+
+    def get_queryset(self):
+        course = instructor_course_or_404(
+            self.request.user,
+            self.kwargs["course_id"],
+        )
+        return CourseModule.objects.filter(course=course)
+
+    def perform_create(self, serializer):
+        course = instructor_course_or_404(
+            self.request.user,
+            self.kwargs["course_id"],
+        )
+        serializer.save(course=course)
+
+
+class InstructorModuleDetailView(generics.RetrieveUpdateAPIView):
+    permission_classes = [IsTrainingUser]
+    serializer_class = CourseModuleManagementSerializer
+    http_method_names = ["get", "patch", "put", "head", "options"]
+
+    def get_queryset(self):
+        user = self.request.user
+        if is_platform_administrator(user):
+            return CourseModule.objects.all()
+        if user.role != User.Role.INSTRUCTOR:
+            raise PermissionDenied("Only instructors can manage assigned course materials.")
+        return CourseModule.objects.filter(course__assignments__user=user)
+
+
+class InstructorLessonListCreateView(generics.ListCreateAPIView):
+    permission_classes = [IsTrainingUser]
+    serializer_class = LessonManagementSerializer
+    parser_classes = [JSONParser, MultiPartParser, FormParser]
+
+    def get_queryset(self):
+        module = get_object_or_404(
+            CourseModule.objects.filter(
+                course__in=instructor_course_queryset(self.request.user)
+            ),
+            pk=self.kwargs["module_id"],
+        )
+        return Lesson.objects.filter(module=module).select_related("module__course")
+
+    def perform_create(self, serializer):
+        module = get_object_or_404(
+            CourseModule.objects.filter(
+                course__in=instructor_course_queryset(self.request.user)
+            ),
+            pk=self.kwargs["module_id"],
+        )
+        serializer.save(module=module)
+
+
+class InstructorLessonDetailView(generics.RetrieveUpdateAPIView):
+    permission_classes = [IsTrainingUser]
+    serializer_class = LessonManagementSerializer
+    parser_classes = [JSONParser, MultiPartParser, FormParser]
+    http_method_names = ["get", "patch", "put", "head", "options"]
+
+    def get_queryset(self):
+        return Lesson.objects.filter(
+            module__course__in=instructor_course_queryset(self.request.user)
+        ).select_related("module__course")
 
 
 class AssignedEnrolmentListView(generics.ListAPIView):
@@ -324,7 +634,7 @@ class AssignedEnrolmentListView(generics.ListAPIView):
 class ScheduleAttendanceView(APIView):
     permission_classes = [IsTrainingUser]
 
-    def _schedule(self, request, schedule_id):
+    def _schedule(self, request, schedule_id, *, for_update=False):
         schedule = get_object_or_404(
             TrainingSchedule.objects.select_related("course"),
             pk=schedule_id,
@@ -332,9 +642,12 @@ class ScheduleAttendanceView(APIView):
         if not is_platform_administrator(request.user) and not has_course_assignment(
             request.user,
             schedule.course,
-            "can_manage_attendance",
+            "can_manage_attendance" if for_update else None,
         ):
-            raise PermissionDenied("Attendance can be managed only by assigned course staff.")
+            raise PermissionDenied(
+                "Attendance is available only to assigned course staff, "
+                "and updates require attendance permission."
+            )
         return schedule
 
     def get(self, request, schedule_id):
@@ -347,7 +660,7 @@ class ScheduleAttendanceView(APIView):
 
     @transaction.atomic
     def post(self, request, schedule_id):
-        schedule = self._schedule(request, schedule_id)
+        schedule = self._schedule(request, schedule_id, for_update=True)
         if schedule.status == TrainingSchedule.Status.CANCELLED:
             raise ValidationError({"schedule": "Attendance cannot be recorded for a cancelled session."})
         serializer = AttendanceInputSerializer(data=request.data, many=True)
@@ -383,8 +696,27 @@ class ScheduleAttendanceView(APIView):
         )
 
 
-class InstructorLessonProgressView(APIView):
+class InstructorLessonProgressView(generics.ListAPIView):
     permission_classes = [IsTrainingUser]
+    serializer_class = LessonProgressSerializer
+
+    def get_queryset(self):
+        user = self.request.user
+        if is_platform_administrator(user):
+            return LessonProgress.objects.select_related(
+                "enrolment__course",
+                "enrolment__student",
+                "lesson__module__course",
+            )
+        if user.role not in {User.Role.INSTRUCTOR, User.Role.STAFF}:
+            raise PermissionDenied("Only assigned course staff can view student progress.")
+        return LessonProgress.objects.filter(
+            lesson__module__course__assignments__user=user,
+        ).select_related(
+            "enrolment__course",
+            "enrolment__student",
+            "lesson__module__course",
+        )
 
     def post(self, request):
         if is_platform_administrator(request.user):
@@ -403,6 +735,10 @@ class InstructorLessonProgressView(APIView):
         )
         if enrolment.course_id != lesson.module.course_id:
             raise ValidationError("The lesson must belong to the student's enrolled course.")
+        if enrolment.status not in COURSE_ACCESS_STATUSES:
+            raise ValidationError(
+                {"enrolment": "Progress requires an approved course enrolment."}
+            )
         if not is_platform_administrator(request.user) and not has_course_assignment(
             request.user,
             enrolment.course,

@@ -41,7 +41,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 Open `http://127.0.0.1:4173`.
 
-## Customer and student portals
+## Customer, student, instructor and staff portals
 
 The customer and student portals use the Django REST API and existing account
 system. Start both servers, then open the sign-in page:
@@ -49,6 +49,8 @@ system. Start both servers, then open the sign-in page:
 - Sign in / registration: `http://127.0.0.1:4173/login.html`
 - Customer portal: `http://127.0.0.1:4173/customer-portal.html`
 - Student portal: `http://127.0.0.1:4173/student-portal.html`
+- Instructor portal: `http://127.0.0.1:4173/instructor-portal.html`
+- Staff portal: `http://127.0.0.1:4173/staff-portal.html`
 - Backend health: `http://127.0.0.1:8000/api/v1/health/`
 
 Portal pages require a signed-in account of the matching role. Customers can
@@ -62,6 +64,18 @@ empty states until real records are entered by authorized administrators or
 assigned staff. Certification progress and practice exam history are not
 implemented. No sample quotations, training records or certification results
 are generated.
+
+Instructor accounts are created by an administrator and can view assigned
+courses, their enrolled students, schedules and recorded learning activity.
+Instructors can create and update modules and lessons for their assigned
+courses. Attendance and lesson-progress updates are enabled per course
+assignment; those controls remain unavailable unless the corresponding
+permission flag is granted. Staff accounts are also administrator-created.
+Their dashboard and operational actions are limited by individual Django model
+permissions, including student/course access, enrolment decisions, SIWES review
+and placement coordination, schedule management and reports. Administrators
+grant workforce permissions through Django admin; staff roles do not
+automatically grant platform-admin access.
 
 The frontend uses Django session authentication with CSRF protection. It sends
 requests with browser-managed session credentials and obtains CSRF tokens from
@@ -93,6 +107,12 @@ source .venv/bin/activate
 python manage.py test apps.accounts apps.training
 ```
 
+The focused workforce portal test modules are
+`apps.training.tests` and `apps.accounts.test_staff_portal`. These exercise
+assignment-scoped instructor data, attendance/progress permission flags,
+granular staff permissions, enrolment/SIWES transitions, placement ownership
+and role boundaries.
+
 For detailed API routes, database setup and known limitations, see
 [`backend/README.md`](backend/README.md).
 
@@ -108,6 +128,9 @@ inventory are supplied.
 - Add the official email and office address
 - Have an authorized administrator publish real programmes/courses and create
   course schedules, assignments, SIWES placements and attendance records
+- Create instructor and staff accounts through Django admin; assign course
+  capabilities and individual staff model permissions before granting portal
+  access
 - Confirm training details, SIWES arrangements, prices and course availability
 - Replace or supplement stock Unsplash imagery with approved business images
 - Add only genuine projects and testimonials

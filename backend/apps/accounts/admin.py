@@ -24,6 +24,7 @@ class UserAdmin(DjangoUserAdmin):
         (None, {"fields": ("username", "password")}),
         ("Personal information", {"fields": ("first_name", "last_name", "email")}),
         ("Platform account", {"fields": ("role", "is_active")}),
+        ("Operational access", {"fields": ("groups", "user_permissions")}),
         ("Dates", {"fields": ("last_login", "date_joined")}),
     )
     add_fieldsets = (

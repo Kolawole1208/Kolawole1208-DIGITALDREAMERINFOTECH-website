@@ -15,15 +15,21 @@ Implemented API groups:
   resubmission, placement and progress information
 - Training: published programmes/courses, enrolment requests, private course
   content, schedules, attendance and lesson progress
+- Instructor portal: assigned-course dashboard, students, schedules, module and
+  lesson management, and permission-flagged attendance/progress updates
+- Staff portal: model-permission-scoped student/course access, enrolment and
+  SIWES review, placement and schedule coordination, and operational reports
 - Administration: Django admin management for accounts, training records,
   enrolments, SIWES placements and attendance
 
 Course PDFs are stored privately and served through authenticated,
 ownership-checked endpoints. Instructors and staff have only the course and
-SIWES access explicitly assigned to them. No sample training or SIWES records
-are seeded. Certification progress and practice exam history, instructor/staff
-dashboards, email notifications, SIWES document uploads, payments,
-products/orders and production deployment are not implemented.
+SIWES access explicitly assigned to them. Staff operational API access requires
+individual Django model permissions; instructor attendance and progress writes
+require per-course assignment flags. No sample training or SIWES records are
+seeded. Certification progress and practice exam history, email notifications,
+SIWES document uploads, payments, products/orders and production deployment are
+not implemented.
 
 ## Proposed platform
 
@@ -71,8 +77,7 @@ Create one migration-backed Django app per related business domain, for example 
 ## Next implementation priorities
 
 1. Implement certification learning progress and practice-exam history
-2. Add instructor/staff dashboards for the existing explicitly scoped workflows
-3. Add notifications and secure SIWES document storage if required
-4. Add support tickets/service requests, then catalogue and order APIs
-5. Add email notifications and tested payment integrations
-6. Prepare production configuration, CI, monitoring, backups and Azure deployment review
+2. Add notifications and secure SIWES document storage if required
+3. Add support tickets/service requests, then catalogue and order APIs
+4. Add email notifications and tested payment integrations
+5. Prepare production configuration, CI, monitoring, backups and Azure deployment review

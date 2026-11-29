@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102B50">
+  <title>Staff Portal | Digitaldreamer_Admin</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-page" data-workforce-portal="staff">
+  <div class="portal-layout">
+    <aside class="portal-sidebar" id="portalSidebar">
+      <a class="portal-brand" href="index.html" aria-label="Digitaldreamer_Admin home">
+        <span class="portal-brand-icon" aria-hidden="true">D</span>
+        <span><strong>Digitaldreamer_Admin</strong><small>Staff workspace</small></span>
+      </a>
+      <nav class="portal-nav" aria-label="Staff portal navigation">
+        <p class="nav-caption">OPERATIONS</p>
+        <button type="button" class="portal-nav-link is-active" data-view="overview"><span>◫</span> Overview</button>
+        <button type="button" class="portal-nav-link" data-view="students" data-capability="view_students"><span>♙</span> Students</button>
+        <button type="button" class="portal-nav-link" data-view="courses" data-capability="view_courses"><span>▤</span> Courses</button>
+        <button type="button" class="portal-nav-link" data-view="enrolments" data-capability="view_enrolments"><span>☷</span> Enrolments</button>
+        <button type="button" class="portal-nav-link" data-view="siwes-applications" data-capability="view_siwes"><span>▧</span> SIWES applications</button>
+        <button type="button" class="portal-nav-link" data-view="placements" data-capability="placement_workspace"><span>⌖</span> SIWES placements</button>
+        <button type="button" class="portal-nav-link" data-view="schedules" data-capability="schedule_workspace"><span>◷</span> Schedules</button>
+        <button type="button" class="portal-nav-link" data-view="reports" data-capability="view_reports"><span>▥</span> Reports</button>
+        <p class="nav-caption nav-caption-spaced">ACCOUNT</p>
+        <button type="button" class="portal-nav-link" data-view="settings"><span>⚙</span> Profile &amp; security</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="sidebar-avatar" id="sidebarInitials">S</span>
+        <span class="sidebar-account"><strong id="sidebarName">Loading account</strong><small>Staff</small></span>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" hidden></button>
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <button class="mobile-nav-button" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="topbar-title"><span>Digitaldreamer_Admin</span><strong>Staff operations</strong></div>
+        <div class="topbar-actions"><span class="topbar-user" id="topbarUser">Loading…</span><button class="text-button" id="logoutButton" type="button">Log out</button></div>
+      </header>
+      <main class="portal-content">
+        <div class="page-alert" id="pageAlert" role="status" aria-live="polite" hidden></div>
+        <section class="portal-view is-visible" id="view-overview" aria-labelledby="overviewTitle">
+          <div class="page-heading"><div><p class="eyebrow">STAFF OPERATIONS</p><h1 id="overviewTitle">Welcome, <span id="welcomeName">there</span></h1><p>Your workspace is limited to the permissions granted to your account.</p></div><span class="status-badge status-active">Staff account</span></div>
+          <div class="summary-grid" id="staffSummaryCards"><article class="summary-card"><span class="summary-icon icon-blue">◫</span><div><p>Permission-scoped overview</p><strong id="staffPermissionsCount">—</strong></div><small>Operational capabilities assigned to you</small></article></div>
+          <section class="panel"><div class="panel-heading"><div><h2>Recent operational activity</h2><p>Only activity covered by your assigned permissions is included.</p></div></div><div class="table-wrap"><table><thead><tr><th>Activity</th><th>Details</th><th>Date</th></tr></thead><tbody id="staffActivityRows"><tr><td colspan="3" class="table-message">Loading activity…</td></tr></tbody></table></div><p class="empty-message" id="staffActivityEmpty" hidden>No recent activity is available for your permissions.</p></section>
+          <section class="panel"><div class="panel-heading"><div><h2>Your access</h2><p>Contact an administrator if you need additional capabilities.</p></div></div><div class="capability-list" id="staffCapabilityList"></div></section>
+        </section>
+
+        <section class="portal-view" id="view-students" aria-labelledby="staffStudentsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">STUDENT ACCOUNTS</p><h1 id="staffStudentsTitle">Students</h1><p>Search student accounts and optionally filter by real training enrolments.</p></div></div>
+          <form id="studentFilterForm" class="workforce-filter-row"><label>Search<input name="search" type="search" placeholder="Name, username or email"></label><label>Course<select name="course" id="staffStudentCourse"><option value="">All courses</option></select></label><label>Enrolment status<select name="enrolment_status"><option value="">Any status</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="active">Active</option><option value="completed">Completed</option><option value="rejected">Rejected</option><option value="withdrawn">Withdrawn</option></select></label><button class="primary-button" type="submit">Apply filters</button></form>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Email</th><th>Status</th><th>Institution</th><th>Department</th></tr></thead><tbody id="staffStudentRows"><tr><td colspan="5" class="table-message">Load students using your assigned access.</td></tr></tbody></table></div><p class="empty-message" id="staffStudentsEmpty" hidden>No students match these filters.</p></section>
+        </section>
+
+        <section class="portal-view" id="view-courses" aria-labelledby="staffCoursesTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">TRAINING</p><h1 id="staffCoursesTitle">Courses</h1><p>Published and unpublished course records visible to your account.</p></div></div>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Course</th><th>Programme</th><th>Level</th><th>Duration</th><th>Assigned instructors</th></tr></thead><tbody id="staffCourseRows"><tr><td colspan="5" class="table-message">Loading courses…</td></tr></tbody></table></div><p class="empty-message" id="staffCoursesEmpty" hidden>No course records are available.</p></section>
+        </section>
+
+        <section class="portal-view" id="view-enrolments" aria-labelledby="enrolmentsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">TRAINING OPERATIONS</p><h1 id="enrolmentsTitle">Enrolment requests</h1><p>Review actual student enrolment requests. Status changes follow backend workflow rules.</p></div></div>
+          <label class="workforce-filter">Filter by status<select id="enrolmentStatusFilter"><option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="active">Active</option><option value="completed">Completed</option><option value="withdrawn">Withdrawn</option></select></label>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Programme</th><th>Requested</th><th>Status</th><th>Decision</th></tr></thead><tbody id="staffEnrolmentRows"><tr><td colspan="6" class="table-message">Loading enrolments…</td></tr></tbody></table></div><p class="empty-message" id="staffEnrolmentsEmpty" hidden>No enrolments match this status.</p></section>
+        </section>
+
+        <section class="portal-view" id="view-siwes-applications" aria-labelledby="siwesApplicationsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">STUDENT PLACEMENTS</p><h1 id="siwesApplicationsTitle">SIWES applications</h1><p>Review application details and record status decisions.</p></div></div>
+          <label class="workforce-filter">Filter by status<select id="siwesStatusFilter"><option value="">All statuses</option><option value="submitted">Submitted</option><option value="under_review">Under review</option><option value="awaiting_information">Awaiting information</option><option value="approved">Approved</option><option value="declined">Declined</option><option value="placement_assigned">Placement assigned</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="withdrawn">Withdrawn</option></select></label>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Student / reference</th><th>Institution / course</th><th>Dates</th><th>Status</th><th>Review decision</th></tr></thead><tbody id="staffSiwesRows"><tr><td colspan="5" class="table-message">Loading SIWES applications…</td></tr></tbody></table></div><p class="empty-message" id="staffSiwesEmpty" hidden>No SIWES applications match this status.</p></section>
+        </section>
+
+        <section class="portal-view" id="view-placements" aria-labelledby="placementsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">INDUSTRIAL TRAINING</p><h1 id="placementsTitle">SIWES placements</h1><p>Assign placements to approved applications and update supervisor details.</p></div></div>
+          <section class="panel" id="placementCreatePanel" hidden><div class="panel-heading"><div><h2>Assign a placement</h2><p>Only approved SIWES applications can receive a placement.</p></div></div><form id="placementForm" class="workforce-form-grid"><label>Approved application<select name="application" id="placementApplication" required><option value="">Choose an application</option></select></label><label>Organization<input name="organization" maxlength="180" required></label><label>Role title<input name="role_title" maxlength="180"></label><label>Location<input name="location" maxlength="240"></label><label>Start date<input name="start_date" type="date" required></label><label>End date<input name="end_date" type="date" required></label><label>Supervisor<select name="supervisor" id="placementSupervisor"><option value="">No supervisor assigned</option></select></label><p class="inline-message" id="placementMessage" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Assign placement</button></form></section>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Student / application</th><th>Organization</th><th>Dates</th><th>Supervisor</th><th>Update</th></tr></thead><tbody id="staffPlacementRows"><tr><td colspan="5" class="table-message">Loading placements…</td></tr></tbody></table></div><p class="empty-message" id="staffPlacementsEmpty" hidden>No SIWES placements are recorded.</p></section>
+        </section>
+
+        <section class="portal-view" id="view-schedules" aria-labelledby="schedulesTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">TRAINING OPERATIONS</p><h1 id="schedulesTitle">Training schedules</h1><p>Coordinate sessions against existing courses and staff accounts.</p></div></div>
+          <section class="panel" id="scheduleCreatePanel" hidden><div class="panel-heading"><div><h2>Create a session</h2><p>Select existing course and instructor records.</p></div></div><form id="scheduleForm" class="workforce-form-grid"><label>Course<select name="course" id="scheduleCourse" required><option value="">Choose a course</option></select></label><label>Instructor<select name="instructor" id="scheduleInstructor"><option value="">Unassigned</option></select></label><label>Date<input name="date" type="date" required></label><label>Start time<input name="start_time" type="time" required></label><label>End time<input name="end_time" type="time" required></label><label>Location<input name="location" maxlength="240"></label><label>Meeting URL<input name="meeting_url" type="url" placeholder="https://"></label><p class="inline-message" id="scheduleMessage" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Create session</button></form></section>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Course</th><th>Instructor</th><th>Date</th><th>Time</th><th>Location</th><th>Update</th></tr></thead><tbody id="staffScheduleRows"><tr><td colspan="6" class="table-message">Loading schedules…</td></tr></tbody></table></div><p class="empty-message" id="staffSchedulesEmpty" hidden>No training sessions are scheduled.</p></section>
+        </section>
+
+        <section class="portal-view" id="view-reports" aria-labelledby="reportsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">OPERATIONAL REPORTS</p><h1 id="reportsTitle">Reports</h1><p>Aggregate counts include only operational areas available to your permissions.</p></div></div>
+          <div class="training-card-grid" id="staffReportCards"></div>
+          <p class="empty-message" id="staffReportsEmpty" hidden>No report data is available for your permissions.</p>
+        </section>
+
+        <section class="portal-view" id="view-settings" aria-labelledby="settingsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">ACCOUNT</p><h1 id="settingsTitle">Profile &amp; security</h1><p>Update your account details and sign-in password.</p></div></div>
+          <div class="content-grid settings-grid">
+            <section class="panel"><div class="panel-heading"><div><h2>Account profile</h2><p>Your name and sign-in email.</p></div></div><form id="profileForm" class="portal-form"><div class="form-grid"><label>First name<input name="first_name" maxlength="150" required></label><label>Last name<input name="last_name" maxlength="150" required></label></div><label>Email address<input name="email" type="email" maxlength="254" required></label><p class="inline-message" id="profileMessage" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Save profile</button></form></section>
+            <section class="panel"><div class="panel-heading"><div><h2>Change password</h2><p>Use your current password to set a new one.</p></div></div><form id="passwordForm" class="portal-form"><label>Current password<input name="current_password" type="password" autocomplete="current-password" required></label><label>New password<input name="new_password" type="password" autocomplete="new-password" minlength="8" required></label><label>Confirm new password<input name="confirm_new_password" type="password" autocomplete="new-password" minlength="8" required></label><p class="inline-message" id="passwordMessage" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Update password</button></form></section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="workforce.js"></script>
+</body>
+</html>

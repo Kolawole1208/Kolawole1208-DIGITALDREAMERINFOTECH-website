@@ -188,12 +188,44 @@ tbody tr:last-child td { border-bottom: 0; }
 .detail-dialog dl div { padding: 11px 0; border-top: 1px solid var(--line); }
 .detail-dialog dt { margin-bottom: 4px; color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; }
 .detail-dialog dd { margin: 0; overflow-wrap: anywhere; color: var(--text); font-size: 12px; white-space: pre-wrap; }
+.workforce-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.workforce-filter { max-width: 460px; display: grid; gap: 6px; margin: 0 0 14px; color: #334155; font-size: 12px; font-weight: 700; }
+.workforce-filter select, .workforce-filter-row input, .workforce-filter-row select, .workforce-form-grid input, .workforce-form-grid select, .workforce-inline-form input, .workforce-action-form input, .workforce-action-form select, .lesson-editor-form input, .lesson-editor-form textarea, .lesson-editor-form select, .attendance-choice { min-height: 40px; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; color: var(--text); background: var(--white); font: inherit; font-size: 11px; }
+.workforce-filter-row { display: grid; grid-template-columns: minmax(170px, 1.4fr) minmax(170px, 1fr) minmax(150px, 1fr) auto; gap: 10px; align-items: end; margin-bottom: 15px; }
+.workforce-filter-row label, .workforce-form-grid label, .workforce-inline-form label, .lesson-editor-form label { display: grid; gap: 5px; color: #334155; font-size: 11px; font-weight: 700; }
+.workforce-filter-row .primary-button { min-height: 40px; }
+.workforce-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.workforce-form-grid .primary-button, .workforce-form-grid .inline-message { grid-column: 1 / -1; }
+.workforce-inline-form { display: grid; grid-template-columns: minmax(180px, 1fr) 100px minmax(180px, 1.2fr) auto; gap: 10px; align-items: end; margin: 18px 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: #F8FAFC; }
+.workforce-action-form { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(160px, 1.2fr) auto; gap: 6px; min-width: 350px; align-items: center; }
+.workforce-action-form .subtle-button { white-space: nowrap; }
+.workforce-action-form input, .workforce-action-form select { min-width: 0; }
+.workforce-list { display: grid; gap: 9px; }
+.workforce-list-item { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; background: #F8FAFC; }
+.workforce-list-item strong { color: var(--navy); font-size: 11px; }
+.workforce-list-item span { color: var(--muted); font-size: 10px; }
+.capability-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.capability-item { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; color: #475569; font-size: 11px; }
+.capability-enabled { color: var(--green); font-weight: 800; }
+.capability-disabled { color: #94A3B8; }
+.lesson-editor-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px; padding: 13px; border: 1px solid #E2E8F0; border-radius: 7px; background: #F8FAFC; }
+.lesson-editor-form label:first-child, .lesson-editor-form label:nth-child(3), .lesson-editor-form label:nth-child(6), .lesson-editor-form label:nth-child(7), .lesson-editor-form .inline-message { grid-column: 1 / -1; }
+.lesson-editor-form textarea { min-height: 70px; resize: vertical; }
+.lesson-editor-form .primary-button { justify-self: start; }
+.lesson-card>.lesson-editor-form { margin-top: 14px; }
+.workforce-form-heading { margin: 16px 0 0; color: var(--navy); font-size: 13px; }
+.report-list { display: grid; gap: 8px; margin: 13px 0 0; padding-left: 18px; color: #475569; font-size: 11px; }
+.workforce-placement-form { grid-template-columns: repeat(2, minmax(150px, 1fr)); min-width: 340px; }
+.workforce-placement-form .subtle-button { grid-column: 1 / -1; justify-self: start; }
+.workforce-placement-form input, .workforce-placement-form select { width: 100%; }
 .mobile-nav-button, .sidebar-backdrop { display: none; }
 
 @media (max-width: 1000px) {
   .portal-sidebar { width: 224px; }
   .portal-main { margin-left: 224px; }
   .content-grid { grid-template-columns: 1fr; }
+  .workforce-filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workforce-overview-grid { grid-template-columns: 1fr; }
   .form-panel { position: static; }
 }
 
@@ -227,6 +259,11 @@ tbody tr:last-child td { border-bottom: 0; }
   .pathway-grid { grid-template-columns: 1fr; }
   .training-card-grid, .progress-card-grid { grid-template-columns: 1fr; }
   .pathway-card p { min-height: unset; }
+  .workforce-form-grid, .workforce-filter-row, .workforce-inline-form { grid-template-columns: 1fr; }
+  .workforce-filter-row .primary-button, .workforce-form-grid .primary-button, .workforce-form-grid .inline-message { grid-column: auto; }
+  .capability-list { grid-template-columns: 1fr; }
+  .lesson-editor-form { grid-template-columns: 1fr; }
+  .lesson-editor-form label:first-child, .lesson-editor-form label:nth-child(3), .lesson-editor-form label:nth-child(6), .lesson-editor-form label:nth-child(7), .lesson-editor-form .inline-message { grid-column: auto; }
 }
 
 @media (max-width: 480px) {

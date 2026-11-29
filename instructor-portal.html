@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102B50">
+  <title>Instructor Portal | Digitaldreamer_Admin</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-page" data-workforce-portal="instructor">
+  <div class="portal-layout">
+    <aside class="portal-sidebar" id="portalSidebar">
+      <a class="portal-brand" href="index.html" aria-label="Digitaldreamer_Admin home">
+        <span class="portal-brand-icon" aria-hidden="true">D</span>
+        <span><strong>Digitaldreamer_Admin</strong><small>Instructor portal</small></span>
+      </a>
+      <nav class="portal-nav" aria-label="Instructor portal navigation">
+        <p class="nav-caption">TEACHING</p>
+        <button type="button" class="portal-nav-link is-active" data-view="overview"><span>◫</span> Overview</button>
+        <button type="button" class="portal-nav-link" data-view="courses"><span>▤</span> My courses</button>
+        <button type="button" class="portal-nav-link" data-view="students"><span>♙</span> Students</button>
+        <button type="button" class="portal-nav-link" data-view="schedule"><span>◷</span> Schedule</button>
+        <button type="button" class="portal-nav-link" data-view="materials"><span>▧</span> Course materials</button>
+        <button type="button" class="portal-nav-link" data-view="attendance"><span>✓</span> Attendance</button>
+        <button type="button" class="portal-nav-link" data-view="progress"><span>↗</span> Learning progress</button>
+        <p class="nav-caption nav-caption-spaced">ACCOUNT</p>
+        <button type="button" class="portal-nav-link" data-view="settings"><span>⚙</span> Profile &amp; security</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="sidebar-avatar" id="sidebarInitials">I</span>
+        <span class="sidebar-account"><strong id="sidebarName">Loading account</strong><small>Instructor</small></span>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" hidden></button>
+    <div class="portal-main">
+      <header class="portal-topbar">
+        <button class="mobile-nav-button" id="mobileNavToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="topbar-title"><span>Digitaldreamer_Admin</span><strong>Instructor workspace</strong></div>
+        <div class="topbar-actions"><span class="topbar-user" id="topbarUser">Loading…</span><button class="text-button" id="logoutButton" type="button">Log out</button></div>
+      </header>
+      <main class="portal-content">
+        <div class="page-alert" id="pageAlert" role="status" aria-live="polite" hidden></div>
+        <section class="portal-view is-visible" id="view-overview" aria-labelledby="overviewTitle">
+          <div class="page-heading"><div><p class="eyebrow">INSTRUCTOR WORKSPACE</p><h1 id="overviewTitle">Welcome, <span id="welcomeName">there</span></h1><p>Your assigned courses, learners and teaching activity.</p></div><span class="status-badge status-active">Instructor account</span></div>
+          <div class="summary-grid">
+            <article class="summary-card"><span class="summary-icon icon-blue">▤</span><div><p>Assigned courses</p><strong id="assignedCoursesCount">—</strong></div><small>Courses assigned to your account</small></article>
+            <article class="summary-card"><span class="summary-icon icon-amber">♙</span><div><p>Enrolled students</p><strong id="instructorStudentsCount">—</strong></div><small>Approved or active enrolments</small></article>
+            <article class="summary-card"><span class="summary-icon icon-green">◷</span><div><p>Upcoming classes</p><strong id="upcomingClassesCount">—</strong></div><small>Scheduled sessions</small></article>
+          </div>
+          <section class="panel"><div class="panel-heading"><div><h2>Course progress</h2><p>Counts are calculated from recorded lesson and attendance activity.</p></div></div><div class="table-wrap"><table><thead><tr><th>Course</th><th>Students</th><th>Completed</th><th>Lesson records</th><th>Attendance records</th></tr></thead><tbody id="instructorCourseProgressRows"><tr><td colspan="5" class="table-message">Loading course activity…</td></tr></tbody></table></div><p class="empty-message" id="instructorCourseProgressEmpty" hidden>No assigned course activity is available yet.</p></section>
+          <div class="content-grid workforce-overview-grid">
+            <section class="panel"><div class="panel-heading"><div><h2>Upcoming classes</h2><p>Your next scheduled sessions.</p></div><button type="button" class="subtle-button" data-open-view="schedule">Open schedule</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Location</th></tr></thead><tbody id="instructorUpcomingRows"><tr><td colspan="4" class="table-message">Loading schedule…</td></tr></tbody></table></div><p class="empty-message" id="instructorUpcomingEmpty" hidden>No upcoming sessions are scheduled.</p></section>
+            <section class="panel"><div class="panel-heading"><div><h2>Attendance follow-up</h2><p>Past sessions with enrolled students who have no recorded attendance.</p></div></div><div id="attendanceAttentionList" class="workforce-list"></div><p class="empty-message" id="attendanceAttentionEmpty" hidden>No attendance follow-up is needed.</p></section>
+          </div>
+        </section>
+
+        <section class="portal-view" id="view-courses" aria-labelledby="coursesTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">TEACHING</p><h1 id="coursesTitle">My assigned courses</h1><p>Course access follows your active course assignments.</p></div></div>
+          <div class="training-card-grid" id="instructorCourseCards"></div>
+          <p class="empty-message" id="instructorCoursesEmpty" hidden>No courses are assigned to your account yet.</p>
+        </section>
+
+        <section class="portal-view" id="view-students" aria-labelledby="studentsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">LEARNERS</p><h1 id="studentsTitle">My students</h1><p>Students with an approved, active or completed enrolment in your assigned courses.</p></div></div>
+          <label class="workforce-filter">Filter by course<select id="instructorStudentCourse"><option value="">All assigned courses</option></select></label>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Email</th><th>Course</th><th>Enrolment</th><th>Lessons complete</th><th>Attendance</th></tr></thead><tbody id="instructorStudentRows"><tr><td colspan="6" class="table-message">Loading students…</td></tr></tbody></table></div><p class="empty-message" id="instructorStudentsEmpty" hidden>No students are enrolled in your assigned courses.</p></section>
+        </section>
+
+        <section class="portal-view" id="view-schedule" aria-labelledby="scheduleTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">TEACHING</p><h1 id="scheduleTitle">Course schedule</h1><p>Sessions for courses assigned to your instructor account.</p></div></div>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Course</th><th>Location</th><th>Status</th></tr></thead><tbody id="instructorScheduleRows"><tr><td colspan="5" class="table-message">Loading schedule…</td></tr></tbody></table></div><p class="empty-message" id="instructorScheduleEmpty" hidden>No sessions are scheduled for your assigned courses.</p></section>
+        </section>
+
+        <section class="portal-view" id="view-materials" aria-labelledby="materialsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">COURSE CONTENT</p><h1 id="materialsTitle">Course materials</h1><p>Manage modules and lessons only in courses assigned to you. Uploaded documents must be valid PDFs.</p></div></div>
+          <section class="panel">
+            <label class="course-picker">Choose an assigned course<select id="instructorMaterialsCourse"><option value="">Select a course</option></select></label>
+            <form id="moduleForm" class="workforce-inline-form" hidden>
+              <label>New module title<input name="title" maxlength="180" required></label><label>Position<input name="position" type="number" min="1" required></label><label>Description<input name="description" maxlength="5000"></label><button class="primary-button" type="submit">Add module</button>
+            </form>
+            <div id="instructorModules" class="lesson-content-list"><div class="empty-state"><span class="empty-icon" aria-hidden="true">▧</span><h2>Select a course</h2><p>Modules and lessons from the selected assigned course will appear here.</p></div></div>
+          </section>
+        </section>
+
+        <section class="portal-view" id="view-attendance" aria-labelledby="attendanceTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">LEARNING RECORDS</p><h1 id="attendanceTitle">Attendance</h1><p>View records for your assigned courses. Updates require the attendance permission on that course assignment.</p></div></div>
+          <label class="workforce-filter">Choose a scheduled session<select id="attendanceScheduleSelect"><option value="">Select a session</option></select></label>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Current record</th><th>Set attendance</th></tr></thead><tbody id="instructorAttendanceRows"><tr><td colspan="3" class="table-message">Select a session to load attendance.</td></tr></tbody></table></div><p class="empty-message" id="instructorAttendanceEmpty" hidden>No enrolled students are available for this session.</p><button class="primary-button" id="saveAttendanceButton" type="button" disabled>Save attendance</button></section>
+        </section>
+
+        <section class="portal-view" id="view-progress" aria-labelledby="progressTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">LEARNING RECORDS</p><h1 id="progressTitle">Learning progress</h1><p>Review recorded lesson progress and update it only when your assignment permits.</p></div></div>
+          <section class="panel" id="progressFormPanel" hidden><div class="panel-heading"><div><h2>Record lesson progress</h2><p>Choose an enrolled student and lesson from the same assigned course.</p></div></div><form id="instructorProgressForm" class="workforce-form-grid"><label>Course<select name="course" id="progressCourse" required><option value="">Choose a course</option></select></label><label>Student enrolment<select name="enrolment" id="progressEnrolment" required><option value="">Choose a student</option></select></label><label>Lesson<select name="lesson" id="progressLesson" required><option value="">Choose a lesson</option></select></label><label>Progress status<select name="status" required><option value="in_progress">In progress</option><option value="completed">Completed</option></select></label><p class="inline-message" id="progressMessage" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Save progress</button></form></section>
+          <section class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Lesson</th><th>Status</th><th>Updated</th></tr></thead><tbody id="instructorProgressRows"><tr><td colspan="5" class="table-message">Loading progress…</td></tr></tbody></table></div><p class="empty-message" id="instructorProgressEmpty" hidden>No lesson progress has been recorded yet.</p></section>
+        </section>
+
+        <section class="portal-view" id="view-settings" aria-labelledby="settingsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">ACCOUNT</p><h1 id="settingsTitle">Profile &amp; security</h1><p>Update your account details and sign-in password.</p></div></div>
+          <div class="content-grid settings-grid">
+            <section class="panel"><div class="panel-heading"><div><h2>Account profile</h2><p>Your name and sign-in email.</p></div></div><form id="profileForm" class="portal-form"><div class="form-grid"><label>First name<input name="first_name" maxlength="150" required></label><label>Last name<input name="last_name" maxlength="150" required></label></div><label>Email address<input name="email" type="email" maxlength="254" required></label><p class="inline-message" id="profileMessage" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Save profile</button></form></section>
+            <section class="panel"><div class="panel-heading"><div><h2>Change password</h2><p>Use your current password to set a new one.</p></div></div><form id="passwordForm" class="portal-form"><label>Current password<input name="current_password" type="password" autocomplete="current-password" required></label><label>New password<input name="new_password" type="password" autocomplete="new-password" minlength="8" required></label><label>Confirm new password<input name="confirm_new_password" type="password" autocomplete="new-password" minlength="8" required></label><p class="inline-message" id="passwordMessage" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Update password</button></form></section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="workforce.js"></script>
+</body>
+</html>

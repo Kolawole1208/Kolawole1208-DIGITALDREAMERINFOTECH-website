@@ -26,9 +26,69 @@ from apps.accounts.views import (
     StudentPortalProfileView,
     StudentTrainingView,
 )
+from apps.accounts.staff_views import (
+    StaffCourseListView,
+    StaffDashboardView,
+    StaffEnrolmentListView,
+    StaffEnrolmentStatusView,
+    StaffOperationalReportsView,
+    StaffScheduleDetailView,
+    StaffScheduleListCreateView,
+    StaffSIWESApplicationListView,
+    StaffSIWESApplicationStatusView,
+    StaffSIWESPlacementDetailView,
+    StaffSIWESPlacementListCreateView,
+    StaffStudentListView,
+    StaffSupervisorListView,
+)
 
 urlpatterns = [
     path("training/", include("apps.training.urls")),
+    path("staff/dashboard/", StaffDashboardView.as_view(), name="staff-dashboard"),
+    path("staff/reports/", StaffOperationalReportsView.as_view(), name="staff-reports"),
+    path("staff/students/", StaffStudentListView.as_view(), name="staff-students"),
+    path("staff/courses/", StaffCourseListView.as_view(), name="staff-courses"),
+    path(
+        "staff/supervisors/",
+        StaffSupervisorListView.as_view(),
+        name="staff-supervisors",
+    ),
+    path("staff/enrolments/", StaffEnrolmentListView.as_view(), name="staff-enrolments"),
+    path(
+        "staff/enrolments/<int:pk>/status/",
+        StaffEnrolmentStatusView.as_view(),
+        name="staff-enrolment-status",
+    ),
+    path(
+        "staff/siwes/applications/",
+        StaffSIWESApplicationListView.as_view(),
+        name="staff-siwes-applications",
+    ),
+    path(
+        "staff/siwes/applications/<slug:reference>/status/",
+        StaffSIWESApplicationStatusView.as_view(),
+        name="staff-siwes-application-status",
+    ),
+    path(
+        "staff/siwes/placements/",
+        StaffSIWESPlacementListCreateView.as_view(),
+        name="staff-siwes-placements",
+    ),
+    path(
+        "staff/siwes/placements/<int:pk>/",
+        StaffSIWESPlacementDetailView.as_view(),
+        name="staff-siwes-placement-detail",
+    ),
+    path(
+        "staff/schedules/",
+        StaffScheduleListCreateView.as_view(),
+        name="staff-schedules",
+    ),
+    path(
+        "staff/schedules/<int:pk>/",
+        StaffScheduleDetailView.as_view(),
+        name="staff-schedule-detail",
+    ),
     path("auth/csrf/", CSRFTokenView.as_view(), name="auth-csrf"),
     path("auth/register/", RegisterView.as_view(), name="auth-register"),
     path("auth/login/", LoginView.as_view(), name="auth-login"),

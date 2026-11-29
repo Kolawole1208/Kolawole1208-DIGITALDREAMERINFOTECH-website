@@ -1,6 +1,9 @@
+from datetime import timedelta
+
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
+from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.accounts.models import StudentProfile
@@ -380,3 +383,255 @@ class TrainingAPITests(TestCase):
             format="json",
         )
         self.assertEqual(completed.status_code, 200)
+
+    def test_instructor_dashboard_students_and_schedules_are_assignment_scoped(self):
+        programme = self.create_programme()
+        assigned_course = self.create_course(programme)
+        other_course = self.create_course(programme, title="Other assigned course")
+        student = self.create_user("assigned-student", User.Role.STUDENT)
+        other_student = self.create_user("other-assigned-student", User.Role.STUDENT)
+        instructor = self.create_user("assigned-instructor", User.Role.INSTRUCTOR)
+        other_instructor = self.create_user("other-instructor", User.Role.INSTRUCTOR)
+        CourseAssignment.objects.create(course=assigned_course, user=instructor)
+        CourseAssignment.objects.create(course=other_course, user=other_instructor)
+        enrolment = self.create_enrolment(student, assigned_course, Enrolment.Status.ACTIVE)
+        self.create_enrolment(other_student, other_course, Enrolment.Status.ACTIVE)
+
+        module = CourseModule.objects.create(
+            course=assigned_course,
+            title="Actual module",
+            position=1,
+        )
+        lesson = Lesson.objects.create(
+            module=module,
+            title="Actual lesson",
+            position=1,
+            text_content="Real lesson material.",
+        )
+        LessonProgress.objects.create(
+            enrolment=enrolment,
+            lesson=lesson,
+            status=LessonProgress.Status.COMPLETED,
+            updated_by=student,
+        )
+        today = timezone.localdate()
+        upcoming_schedule = TrainingSchedule.objects.create(
+            course=assigned_course,
+            date=today + timedelta(days=1),
+            start_time="09:00",
+            end_time="10:00",
+            instructor=instructor,
+        )
+        past_schedule = TrainingSchedule.objects.create(
+            course=assigned_course,
+            date=today - timedelta(days=1),
+            start_time="09:00",
+            end_time="10:00",
+            instructor=instructor,
+        )
+        for day in range(2, 12):
+            TrainingSchedule.objects.create(
+                course=assigned_course,
+                date=today + timedelta(days=day),
+                start_time="09:00",
+                end_time="10:00",
+                instructor=instructor,
+            )
+        other_schedule = TrainingSchedule.objects.create(
+            course=other_course,
+            date=today + timedelta(days=1),
+            start_time="11:00",
+            end_time="12:00",
+            instructor=other_instructor,
+        )
+
+        self.client.force_authenticate(instructor)
+        dashboard = self.client.get("/api/v1/training/instructor/dashboard/")
+        students = self.client.get("/api/v1/training/instructor/students/")
+        schedules = self.client.get("/api/v1/training/instructor/schedules/")
+
+        self.assertEqual(dashboard.status_code, 200)
+        self.assertEqual(dashboard.data["summary"]["assigned_courses"], 1)
+        self.assertEqual(dashboard.data["summary"]["enrolled_students"], 1)
+        self.assertEqual(dashboard.data["summary"]["upcoming_classes"], 11)
+        self.assertEqual(len(dashboard.data["upcoming_classes"]), 10)
+        self.assertEqual(dashboard.data["summary"]["attendance_needing_attention"], 1)
+        self.assertEqual(
+            [course["id"] for course in dashboard.data["courses"]],
+            [assigned_course.pk],
+        )
+        self.assertEqual(dashboard.data["course_progress"][0]["completed_lessons"], 1)
+        self.assertEqual(len(dashboard.data["attendance_attention"]), 1)
+        self.assertEqual(students.status_code, 200)
+        self.assertEqual(students.data["count"], 1)
+        self.assertEqual(students.data["results"][0]["student_id"], student.pk)
+        self.assertEqual(students.data["results"][0]["progress"]["lessons_completed"], 1)
+        self.assertEqual(schedules.status_code, 200)
+        schedule_ids = {row["id"] for row in schedules.data["results"]}
+        self.assertEqual(len(schedule_ids), 12)
+        self.assertIn(upcoming_schedule.pk, schedule_ids)
+        self.assertIn(past_schedule.pk, schedule_ids)
+        self.assertNotIn(other_schedule.pk, schedule_ids)
+
+        self.client.force_authenticate(other_instructor)
+        other_dashboard = self.client.get("/api/v1/training/instructor/dashboard/")
+        self.assertEqual(other_dashboard.status_code, 200)
+        self.assertEqual(
+            [course["id"] for course in other_dashboard.data["courses"]],
+            [other_course.pk],
+        )
+
+    def test_instructor_can_manage_materials_only_in_assigned_courses(self):
+        programme = self.create_programme()
+        assigned_course = self.create_course(programme)
+        other_course = self.create_course(programme, title="Unassigned material course")
+        instructor = self.create_user("materials-instructor", User.Role.INSTRUCTOR)
+        unassigned = self.create_user("materials-unassigned", User.Role.INSTRUCTOR)
+        CourseAssignment.objects.create(course=assigned_course, user=instructor)
+
+        self.client.force_authenticate(instructor)
+        module_response = self.client.post(
+            f"/api/v1/training/instructor/courses/{assigned_course.pk}/modules/",
+            {"title": "Instructor module", "description": "Lesson grouping.", "position": 1},
+            format="json",
+        )
+        self.assertEqual(module_response.status_code, 201)
+        module = CourseModule.objects.get(pk=module_response.data["id"])
+        lesson_response = self.client.post(
+            f"/api/v1/training/instructor/modules/{module.pk}/lessons/",
+            {
+                "title": "Instructor lesson",
+                "position": 1,
+                "text_content": "Real instructor-created material.",
+            },
+            format="json",
+        )
+        self.assertEqual(lesson_response.status_code, 201)
+        content = self.client.get(
+            f"/api/v1/training/courses/{assigned_course.slug}/content/"
+        )
+        self.assertEqual(content.status_code, 200)
+        self.assertEqual(
+            content.data["modules"][0]["lessons"][0]["title"],
+            "Instructor lesson",
+        )
+
+        self.client.force_authenticate(unassigned)
+        denied_modules = self.client.get(
+            f"/api/v1/training/instructor/courses/{assigned_course.pk}/modules/"
+        )
+        denied_other_course = self.client.post(
+            f"/api/v1/training/instructor/courses/{other_course.pk}/modules/",
+            {"title": "Unauthorized", "position": 1},
+            format="json",
+        )
+        denied_lesson = self.client.patch(
+            f"/api/v1/training/instructor/lessons/{lesson_response.data['id']}/",
+            {"text_content": "Unauthorized change."},
+            format="json",
+        )
+        self.assertEqual(denied_modules.status_code, 404)
+        self.assertEqual(denied_other_course.status_code, 404)
+        self.assertEqual(denied_lesson.status_code, 404)
+
+    def test_assigned_instructor_can_view_but_not_edit_unapproved_attendance(self):
+        programme = self.create_programme()
+        course = self.create_course(programme)
+        student = self.create_user("readonly-attendance-student", User.Role.STUDENT)
+        instructor = self.create_user("readonly-attendance-instructor", User.Role.INSTRUCTOR)
+        CourseAssignment.objects.create(course=course, user=instructor)
+        enrolment = self.create_enrolment(student, course)
+        schedule = TrainingSchedule.objects.create(
+            course=course,
+            date=timezone.localdate(),
+            start_time="09:00",
+            end_time="10:00",
+            instructor=instructor,
+        )
+
+        self.client.force_authenticate(instructor)
+        attendance = self.client.get(
+            f"/api/v1/training/instructor/attendance/{schedule.pk}/"
+        )
+        update = self.client.post(
+            f"/api/v1/training/instructor/attendance/{schedule.pk}/",
+            [{"enrolment": enrolment.pk, "status": AttendanceRecord.Status.PRESENT}],
+            format="json",
+        )
+
+        self.assertEqual(attendance.status_code, 200)
+        self.assertEqual(attendance.data, [])
+        self.assertEqual(update.status_code, 403)
+
+    def test_instructor_progress_writes_require_assignment_permission(self):
+        programme = self.create_programme()
+        course = self.create_course(programme)
+        module = CourseModule.objects.create(course=course, title="Progress", position=1)
+        lesson = Lesson.objects.create(
+            module=module,
+            title="Progress lesson",
+            position=1,
+            text_content="Real lesson material.",
+        )
+        student = self.create_user("instructor-progress-student", User.Role.STUDENT)
+        instructor = self.create_user("instructor-progress", User.Role.INSTRUCTOR)
+        unassigned = self.create_user("instructor-progress-other", User.Role.INSTRUCTOR)
+        assignment = CourseAssignment.objects.create(course=course, user=instructor)
+        enrolment = self.create_enrolment(student, course)
+        payload = {
+            "enrolment": enrolment.pk,
+            "lesson": lesson.pk,
+            "status": LessonProgress.Status.COMPLETED,
+        }
+
+        self.client.force_authenticate(instructor)
+        visible = self.client.get("/api/v1/training/instructor/progress/")
+        denied_update = self.client.post(
+            "/api/v1/training/instructor/progress/",
+            payload,
+            format="json",
+        )
+        self.assertEqual(visible.status_code, 200)
+        self.assertEqual(visible.data["results"], [])
+        self.assertEqual(denied_update.status_code, 403)
+
+        assignment.can_manage_progress = True
+        assignment.save(update_fields=("can_manage_progress",))
+        allowed_update = self.client.post(
+            "/api/v1/training/instructor/progress/",
+            payload,
+            format="json",
+        )
+        self.assertEqual(allowed_update.status_code, 200)
+        self.assertEqual(allowed_update.data["status"], LessonProgress.Status.COMPLETED)
+
+        pending_student = self.create_user(
+            "instructor-progress-pending-student",
+            User.Role.STUDENT,
+        )
+        pending_enrolment = self.create_enrolment(
+            pending_student,
+            course,
+            Enrolment.Status.PENDING,
+        )
+        pending_update = self.client.post(
+            "/api/v1/training/instructor/progress/",
+            {**payload, "enrolment": pending_enrolment.pk},
+            format="json",
+        )
+        self.assertEqual(pending_update.status_code, 400)
+
+        self.client.force_authenticate(unassigned)
+        other_progress = self.client.get("/api/v1/training/instructor/progress/")
+        self.assertEqual(other_progress.status_code, 200)
+        self.assertEqual(other_progress.data["results"], [])
+
+    def test_instructor_dashboard_rejects_unauthenticated_and_non_instructor_roles(self):
+        response = self.client.get("/api/v1/training/instructor/dashboard/")
+        self.assertEqual(response.status_code, 403)
+
+        for role in (User.Role.CUSTOMER, User.Role.STUDENT, User.Role.STAFF):
+            user = self.create_user(f"not-instructor-{role}", role)
+            self.client.force_authenticate(user)
+            response = self.client.get("/api/v1/training/instructor/dashboard/")
+            self.assertEqual(response.status_code, 403)

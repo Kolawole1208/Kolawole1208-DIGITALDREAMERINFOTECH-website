@@ -2,6 +2,8 @@ from django.contrib.auth import get_user_model
 from django.core.validators import FileExtensionValidator
 from rest_framework import serializers
 
+from apps.accounts.permissions import is_platform_administrator
+
 from .models import (
     AttendanceRecord,
     Course,
@@ -13,6 +15,7 @@ from .models import (
     TrainingProgramme,
     TrainingSchedule,
 )
+from .services import course_progress
 from .validators import validate_pdf_document
 
 User = get_user_model()
@@ -101,6 +104,55 @@ class CourseListSerializer(serializers.ModelSerializer):
             "maximum_students",
             "instructors",
         )
+
+
+class InstructorCourseSerializer(CourseListSerializer):
+    can_manage_materials = serializers.SerializerMethodField()
+    can_manage_attendance = serializers.SerializerMethodField()
+    can_manage_progress = serializers.SerializerMethodField()
+
+    class Meta(CourseListSerializer.Meta):
+        fields = CourseListSerializer.Meta.fields + (
+            "can_manage_materials",
+            "can_manage_attendance",
+            "can_manage_progress",
+        )
+
+    def _assignment(self, obj):
+        request = self.context.get("request")
+        if not request:
+            return None
+        return next(
+            (
+                assignment
+                for assignment in obj.assignments.all()
+                if assignment.user_id == request.user.pk
+            ),
+            None,
+        )
+
+    def get_can_manage_materials(self, obj):
+        request = self.context.get("request")
+        if not request:
+            return False
+        return is_platform_administrator(request.user) or (
+            request.user.role == User.Role.INSTRUCTOR
+            and self._assignment(obj) is not None
+        )
+
+    def get_can_manage_attendance(self, obj):
+        request = self.context.get("request")
+        if request and is_platform_administrator(request.user):
+            return True
+        assignment = self._assignment(obj)
+        return bool(assignment and assignment.can_manage_attendance)
+
+    def get_can_manage_progress(self, obj):
+        request = self.context.get("request")
+        if request and is_platform_administrator(request.user):
+            return True
+        assignment = self._assignment(obj)
+        return bool(assignment and assignment.can_manage_progress)
 
 
 class CourseManagementSerializer(serializers.ModelSerializer):
@@ -302,6 +354,49 @@ class EnrolmentSerializer(serializers.ModelSerializer):
 
     def get_student_name(self, obj):
         return obj.student.get_full_name() or obj.student.username
+
+
+class InstructorEnrolmentSerializer(serializers.ModelSerializer):
+    student_id = serializers.IntegerField(read_only=True)
+    student_name = serializers.SerializerMethodField()
+    student_email = serializers.EmailField(source="student.email", read_only=True)
+    student_profile = serializers.SerializerMethodField()
+    course_title = serializers.CharField(source="course.title", read_only=True)
+    course_slug = serializers.CharField(source="course.slug", read_only=True)
+    progress = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Enrolment
+        fields = (
+            "id",
+            "student_id",
+            "student_name",
+            "student_email",
+            "student_profile",
+            "course",
+            "course_title",
+            "course_slug",
+            "status",
+            "requested_at",
+            "progress",
+        )
+        read_only_fields = fields
+
+    def get_student_name(self, obj):
+        return obj.student.get_full_name() or obj.student.username
+
+    def get_student_profile(self, obj):
+        profile = getattr(obj.student, "student_profile", None)
+        if profile is None:
+            return None
+        return {
+            "institution": profile.institution,
+            "department": profile.department,
+            "course_of_study": profile.course_of_study,
+        }
+
+    def get_progress(self, obj):
+        return course_progress(obj)
 
 
 class EnrolmentStatusSerializer(serializers.Serializer):

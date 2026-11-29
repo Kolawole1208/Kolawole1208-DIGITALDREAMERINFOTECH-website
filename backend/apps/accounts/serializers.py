@@ -147,6 +147,24 @@ class StudentProfileSerializer(serializers.ModelSerializer):
         )
 
 
+class StaffStudentSerializer(serializers.ModelSerializer):
+    profile = StudentProfileSerializer(source="student_profile", read_only=True)
+
+    class Meta:
+        model = User
+        fields = (
+            "id",
+            "username",
+            "email",
+            "first_name",
+            "last_name",
+            "is_active",
+            "date_joined",
+            "profile",
+        )
+        read_only_fields = fields
+
+
 class QuotationRequestSerializer(serializers.ModelSerializer):
     class Meta:
         model = QuotationRequest
@@ -304,6 +322,42 @@ class SIWESApplicationStatusSerializer(serializers.ModelSerializer):
         return attrs
 
 
+class StaffSIWESApplicationSerializer(serializers.ModelSerializer):
+    student_name = serializers.SerializerMethodField()
+    student_email = serializers.EmailField(source="student.email", read_only=True)
+    reviewed_by_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = SIWESApplication
+        fields = (
+            "reference",
+            "student_name",
+            "student_email",
+            "institution",
+            "department",
+            "course_of_study",
+            "duration_months",
+            "start_date",
+            "end_date",
+            "training_interests",
+            "status",
+            "information_requested",
+            "reviewed_by_name",
+            "reviewed_at",
+            "submitted_at",
+            "updated_at",
+        )
+        read_only_fields = fields
+
+    def get_student_name(self, obj):
+        return obj.student.get_full_name() or obj.student.username
+
+    def get_reviewed_by_name(self, obj):
+        if not obj.reviewed_by_id:
+            return None
+        return obj.reviewed_by.get_full_name() or obj.reviewed_by.username
+
+
 class SIWESApplicationUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = SIWESApplication
@@ -374,6 +428,83 @@ class SIWESProgressUpdateSerializer(serializers.ModelSerializer):
 
     def get_created_by_name(self, obj):
         return obj.created_by.get_full_name() or obj.created_by.username
+
+
+class StaffSIWESPlacementSerializer(serializers.ModelSerializer):
+    application_reference = serializers.CharField(
+        source="application.reference",
+        read_only=True,
+    )
+    student_name = serializers.SerializerMethodField()
+    student_institution = serializers.CharField(
+        source="application.institution",
+        read_only=True,
+    )
+    application_status = serializers.CharField(
+        source="application.status",
+        read_only=True,
+    )
+    supervisor_name = serializers.SerializerMethodField()
+    progress_updates = SIWESProgressUpdateSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = SIWESPlacement
+        fields = (
+            "id",
+            "application_reference",
+            "student_name",
+            "student_institution",
+            "application_status",
+            "organization",
+            "role_title",
+            "location",
+            "start_date",
+            "end_date",
+            "supervisor",
+            "supervisor_name",
+            "progress_updates",
+        )
+        read_only_fields = fields
+
+    def get_student_name(self, obj):
+        student = obj.application.student
+        return student.get_full_name() or student.username
+
+    def get_supervisor_name(self, obj):
+        if not obj.supervisor_id:
+            return None
+        return obj.supervisor.get_full_name() or obj.supervisor.username
+
+
+class StaffSIWESPlacementUpdateSerializer(serializers.ModelSerializer):
+    supervisor = serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.filter(
+            role__in=(User.Role.INSTRUCTOR, User.Role.STAFF),
+            is_active=True,
+        ),
+        allow_null=True,
+        required=False,
+    )
+
+    class Meta:
+        model = SIWESPlacement
+        fields = (
+            "organization",
+            "role_title",
+            "location",
+            "start_date",
+            "end_date",
+            "supervisor",
+        )
+
+    def validate(self, attrs):
+        start = attrs.get("start_date", getattr(self.instance, "start_date", None))
+        end = attrs.get("end_date", getattr(self.instance, "end_date", None))
+        if start and end and end < start:
+            raise serializers.ValidationError(
+                {"end_date": "Placement end date must be on or after its start date."}
+            )
+        return attrs
 
 
 class SIWESPlacementReadSerializer(serializers.ModelSerializer):
