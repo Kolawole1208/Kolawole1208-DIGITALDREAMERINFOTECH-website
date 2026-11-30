@@ -36,6 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const waNumber = BUSINESS.whatsapp.replace(/\D/g, "");
   const waBase = `https://wa.me/${waNumber}`;
   const floatingWhatsApp = document.getElementById("floatingWhatsApp");
+  document.querySelectorAll("[data-contact-whatsapp]").forEach(link => {
+    link.setAttribute("href", waBase);
+  });
   document.querySelector("[data-footer-whatsapp]")?.setAttribute("href", waBase);
   floatingWhatsApp?.setAttribute("href", `${waBase}?text=${encodeURIComponent("Hello DIGITALDREAMERINFOTECH, I would like to make an enquiry.")}`);
   floatingWhatsApp?.setAttribute("target", "_blank");
@@ -103,22 +106,35 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const data = new FormData(contactForm);
+    const name = String(data.get("name") || "").trim();
+    const messageText = String(data.get("message") || "").trim();
+    if (!name || !messageText) {
+      if (formError) {
+        formError.textContent = "Please enter your name and a message using non-whitespace characters.";
+        formError.classList.remove("success");
+      }
+      contactForm.querySelector(`[name="${name ? "message" : "name"}"]`)?.focus();
+      return;
+    }
+
+    const email = String(data.get("email") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
     const reference = `DDI-${Date.now().toString().slice(-8)}`;
     if (formError) {
-      formError.textContent = `Reference ${reference} prepared. Please review and send the WhatsApp message.`;
+      formError.textContent = `Reference ${reference} prepared. WhatsApp will open so you can review and send your enquiry.`;
       formError.classList.add("success");
     }
-    const message = [
+    const messageLines = [
       "Hello DIGITALDREAMERINFOTECH, I have an enquiry.",
       `Reference: ${reference}`,
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Phone: ${data.get("phone")}`,
+      `Name: ${name}`,
       `Enquiry: ${data.get("category")}`,
-      `Message: ${data.get("message")}`
-    ].join("\n");
+    ];
+    if (email) messageLines.push(`Email: ${email}`);
+    if (phone) messageLines.push(`Phone: ${phone}`);
+    messageLines.push(`Message: ${messageText}`);
 
-    window.open(`${waBase}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    window.open(`${waBase}?text=${encodeURIComponent(messageLines.join("\n"))}`, "_blank", "noopener,noreferrer");
   });
 
   document.querySelectorAll("img").forEach(image => {

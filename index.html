@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <div class="announcement">
@@ -254,7 +254,7 @@
           </div>
           <div class="training-points"><span>Future programmes</span><span>Practical learning</span><span>SIWES opportunities</span><span>Certification preparation</span></div>
           <p class="training-availability">Enrolment is not currently open. We do not currently have an established physical training centre.</p>
-          <a class="btn btn-primary" href="#contact" data-inquiry="Future Training">Enquire about future opportunities <b>→</b></a>
+          <a class="btn btn-primary" href="#contact" data-inquiry="Technology Training and Certification Preparation">Enquire about future opportunities <b>→</b></a>
         </div>
         <div class="training-image reveal">
           <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Laptop and workspace for practical technology learning" loading="lazy">
@@ -276,7 +276,7 @@
           <article class="cert-card reveal"><div class="cert-logo devops">CI/CD</div><h3>DEVOPS & CLOUD</h3><ul><li>CI/CD</li><li>Infrastructure as Code</li><li>Containerisation</li><li>Cloud Engineering & DevSecOps</li></ul></article>
         </div>
         <p class="cert-note">Certification preparation is a supporting service, not a claim of official affiliation. DIGITALDREAMERINFOTECH does not issue Microsoft, GitHub or Kubernetes certifications. Programme availability will be announced when confirmed.</p>
-        <div class="center-action"><a class="btn btn-light" href="#contact" data-inquiry="Future Training">Enquire about future learning opportunities <b>→</b></a></div>
+        <div class="center-action"><a class="btn btn-light" href="#contact" data-inquiry="Technology Training and Certification Preparation">Enquire about future learning opportunities <b>→</b></a></div>
       </div>
     </section>
 
@@ -294,7 +294,7 @@
           <article class="project-card reveal"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Digital workflow and data visualization concept" loading="lazy"><div><small>AI &amp; Workflow Automation</small><h3>Practical intelligent workflows</h3></div></article>
           <article class="project-card reveal"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Web application development workspace" loading="lazy"><div><small>Web Application Development</small><h3>Digital tools shaped around business needs</h3></div></article>
         </div>
-        <div class="center-action"><a class="btn btn-primary" href="#contact" data-inquiry="Project Consultation">Discuss a technology project <b>→</b></a></div>
+        <div class="center-action"><a class="btn btn-primary" href="#contact" data-inquiry="General Enquiries">Discuss a technology project <b>→</b></a></div>
       </div>
     </section>
 
@@ -395,31 +395,58 @@
       </div>
     </section>
 
-    <section class="contact section-pad" id="contact">
-      <div class="container contact-layout">
-        <div class="contact-copy reveal">
+    <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-intro reveal">
           <div class="eyebrow"><span></span> Contact & Enquiries</div>
-          <h2>Let’s start a <em>conversation.</em></h2>
-          <p>Contact us about business technology, software, cloud and DevOps, cybersecurity, AI automation, partnerships or future learning opportunities. Your enquiry is prepared for you to review and send through WhatsApp.</p>
-          <div class="contact-details">
-            <div><span>WhatsApp</span><strong data-phone-display>Business number to be added</strong></div>
-            <div data-contact-email hidden><span>Email</span><strong data-email-display></strong></div>
-          </div>
+          <h2 id="contact-title">Let's Build Something <em>Great Together.</em></h2>
+          <p>Whether you are a business looking for technology solutions or an individual interested in learning more about our services, we would be glad to hear from you.</p>
         </div>
-        <form class="contact-form reveal" id="contactForm" novalidate>
-          <h3>Send an enquiry</h3>
-          <div class="form-row">
-            <label>Full name<input name="name" type="text" autocomplete="name" required placeholder="Your full name"></label>
-            <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <div class="contact-layout">
+          <div class="contact-copy reveal">
+            <h3>What would you like to discuss?</h3>
+            <p>Choose a topic to prefill the enquiry form, or contact us directly on WhatsApp.</p>
+            <div class="contact-topics" aria-label="Enquiry topics">
+              <a href="#contactForm" data-inquiry="Software Development">Software Development <span aria-hidden="true">→</span></a>
+              <a href="#contactForm" data-inquiry="Cloud Computing">Cloud Computing <span aria-hidden="true">→</span></a>
+              <a href="#contactForm" data-inquiry="DevOps and Automation">DevOps and Automation <span aria-hidden="true">→</span></a>
+              <a href="#contactForm" data-inquiry="Cybersecurity and DevSecOps">Cybersecurity and DevSecOps <span aria-hidden="true">→</span></a>
+              <a href="#contactForm" data-inquiry="AI and Intelligent Automation">AI and Intelligent Automation <span aria-hidden="true">→</span></a>
+              <a href="#contactForm" data-inquiry="Technology Training and Certification Preparation">Technology Training and Certification Preparation <span aria-hidden="true">→</span></a>
+              <a href="#contactForm" data-inquiry="Product Enquiries">Product Enquiries <span aria-hidden="true">→</span></a>
+              <a href="#contactForm" data-inquiry="General Enquiries">General Enquiries <span aria-hidden="true">→</span></a>
+            </div>
+            <a class="btn btn-primary contact-whatsapp" href="https://wa.me/2349073073873" data-contact-whatsapp target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp <b aria-hidden="true">↗</b></a>
+            <div class="contact-details">
+              <div><span>Business WhatsApp</span><strong><a href="https://wa.me/2349073073873" data-contact-whatsapp data-phone-display target="_blank" rel="noopener noreferrer">09073073873</a></strong></div>
+            </div>
           </div>
-          <div class="form-row">
-            <label>Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="e.g. 08012345678"></label>
-            <label>Enquiry category<select name="category" required><option value="">Select category</option><option>Software Development</option><option>Cloud Computing</option><option>DevOps and Automation</option><option>Cybersecurity and DevSecOps</option><option>AI and Intelligent Automation</option><option>IT Service Request</option><option>Partnership</option><option>Future Training</option><option>SIWES</option><option>Certification Preparation</option><option>Project Consultation</option><option>Products and Supplies</option><option>General Enquiry</option></select></label>
-          </div>
-          <label>Message<textarea name="message" rows="5" required placeholder="Tell us how we can help"></textarea></label>
-          <p class="form-error" id="formError" role="alert"></p>
-          <button class="btn btn-primary form-submit" type="submit">Continue to WhatsApp <b>→</b></button>
-        </form>
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <h3>Send an enquiry</h3>
+            <p class="contact-form-intro">This form prepares a message in WhatsApp. Review it there and press Send; your enquiry is not submitted to a website server.</p>
+            <div class="form-row">
+              <label>Full name <span class="field-required">Required</span><input name="name" type="text" autocomplete="name" required placeholder="Your full name"></label>
+              <label>Email address <span class="field-optional">Optional</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+            </div>
+            <div class="form-row">
+              <label>Phone number <span class="field-optional">Optional</span><input name="phone" type="tel" autocomplete="tel" placeholder="e.g. 08012345678"></label>
+              <label>Enquiry category <span class="field-required">Required</span><select name="category" required>
+                <option value="">Choose a category</option>
+                <option>Software Development</option>
+                <option>Cloud Computing</option>
+                <option>DevOps and Automation</option>
+                <option>Cybersecurity and DevSecOps</option>
+                <option>AI and Intelligent Automation</option>
+                <option>Technology Training and Certification Preparation</option>
+                <option>Product Enquiries</option>
+                <option>General Enquiries</option>
+              </select></label>
+            </div>
+            <label>How can we help? <span class="field-required">Required</span><textarea name="message" rows="5" required placeholder="Tell us a little about what you need"></textarea></label>
+            <p class="form-error" id="formError" role="status" aria-live="polite"></p>
+            <button class="btn btn-primary form-submit" type="submit">Prepare WhatsApp message <b aria-hidden="true">→</b></button>
+          </form>
+        </div>
       </div>
     </section>
   </main>
@@ -431,12 +458,12 @@
         <p>Technology and digital solutions for people and businesses. Empowering People. Enabling Businesses. Building the Future.</p>
       </div>
       <div><h3>Quick links</h3><a href="#about">About</a><a href="#projects">Capabilities</a><a href="#products">Products</a><a href="#contact">Contact</a><a href="login.html">Client portal sign in</a></div>
-      <div><h3>Services &amp; Learning</h3><a href="#services">Technology services</a><a href="#training">Future training opportunities</a><a href="#certifications">Certification preparation</a><a href="#contact" data-inquiry="SIWES">SIWES enquiries</a></div>
+      <div><h3>Services &amp; Learning</h3><a href="#services">Technology services</a><a href="#training">Future training opportunities</a><a href="#certifications">Certification preparation</a><a href="#contact" data-inquiry="Technology Training and Certification Preparation">SIWES enquiries</a></div>
       <div><h3>Contact</h3><p data-phone-display>Business number to be added</p><p data-contact-email hidden data-email-display></p><div class="social-links"><a href="https://wa.me/2349073073873" data-footer-whatsapp target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">WA</a></div></div>
     </div>
     <div class="container footer-bottom"><span>© <span id="year"></span> DIGITALDREAMERINFOTECH</span><span>Empowering People. Enabling Businesses. Building the Future.</span></div>
   </footer>
   <a class="floating-whatsapp" id="floatingWhatsApp" href="https://wa.me/2349073073873" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">WA</a>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

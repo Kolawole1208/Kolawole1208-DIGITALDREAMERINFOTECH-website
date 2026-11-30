@@ -16,9 +16,9 @@ Solutions Company. The site is built with HTML5, CSS3 and vanilla JavaScript.
 - Supporting information about future training, SIWES and certification preparation
 - Product category filtering and text search
 - Product and general enquiry links to WhatsApp
-- Browser-side form validation
+- Contact form with required-field validation and optional contact details
+- Category- and reference-bearing WhatsApp enquiry messages for visitors to review and send (no website-server submission)
 - Keyboard-accessible FAQ disclosures
-- A generated enquiry reference included in the WhatsApp message
 - Responsive layouts and image fallback styling
 - Open Graph and search metadata
 - Owner-provided logo in the site header and footer, with a symbol-derived SVG favicon
