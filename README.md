@@ -8,7 +8,8 @@ Solutions Company. The site is built with HTML5, CSS3 and vanilla JavaScript.
 ## Existing public features
 
 - Responsive corporate navigation
-- Home, About, Services, Projects, Training, Products and Contact sections
+- Home, About, Services, How We Work, Projects, Training, Products and Contact sections
+- A four-stage process covering discovery, planning, implementation, review and support
 - Software development, cloud infrastructure, DevOps, cybersecurity and AI service cards
 - Technology capability showcase without unverified client or project claims
 - Supporting information about future training, SIWES and certification preparation
