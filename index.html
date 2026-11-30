@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <div class="announcement">
@@ -35,7 +35,7 @@
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="#home">Home</a>
-        <a href="#about">About</a>
+        <a href="#about">About Us</a>
         <a href="#services">Services</a>
         <a href="#how-we-work">How We Work</a>
         <a href="#projects">Projects</a>
@@ -63,22 +63,63 @@
       </div>
     </section>
 
-    <section class="intro section-pad" id="about">
-      <div class="container split-layout">
-        <div class="about-image-wrap reveal">
-          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Modern technology consulting workspace" loading="lazy">
-          <div class="image-badge"><strong>People</strong><span>Technology</span><strong>Progress</strong></div>
-        </div>
-        <div class="about-copy reveal">
-          <div class="eyebrow"><span></span> About us</div>
-          <h2>Making technology useful, accessible and <em>valuable.</em></h2>
-          <p class="lead">DIGITALDREAMERINFOTECH is a technology and digital solutions company committed to helping individuals and businesses use technology to solve practical problems and move forward with confidence.</p>
-          <div class="mission-grid">
-            <article><small>01</small><h3>Our Vision</h3><p>A future where people and businesses can confidently use technology to create opportunity and progress.</p></article>
-            <article><small>02</small><h3>Our Mission</h3><p>Make technology useful and accessible through thoughtful digital solutions and practical learning opportunities.</p></article>
-            <article><small>03</small><h3>Our Values</h3><p>Integrity, curiosity, clear communication, continuous learning and respect for the people we serve.</p></article>
-            <article><small>04</small><h3>Innovation in Practice</h3><p>We focus on practical digital solutions, applying new ideas with care and purpose.</p></article>
+    <section class="intro section-pad" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="split-layout about-overview">
+          <div class="about-image-wrap reveal">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Technology workspace for planning and collaboration" loading="lazy">
+            <div class="image-badge"><strong>People</strong><span>Technology</span><strong>Progress</strong></div>
           </div>
+          <div class="about-copy reveal">
+            <div class="eyebrow"><span></span> About us</div>
+            <h2 id="about-title">Making technology useful, accessible and <em>valuable.</em></h2>
+            <p class="lead">DIGITALDREAMERINFOTECH is a technology and digital solutions company focused on helping individuals and businesses explore practical technology solutions, improve digital capabilities, and adapt to an increasingly connected world.</p>
+            <p>Our areas of focus include software development, cloud computing, DevOps and automation, cybersecurity, and AI-powered solutions. We also have a supporting interest in technology education and professional development.</p>
+          </div>
+        </div>
+        <div class="about-purpose-grid">
+          <article class="about-purpose-card about-mission reveal">
+            <span class="about-purpose-label">Our Mission</span>
+            <h3>Empowering people and enabling businesses.</h3>
+            <p>To empower people and enable businesses through accessible, practical, and innovative technology solutions.</p>
+          </article>
+          <article class="about-purpose-card about-vision reveal">
+            <span class="about-purpose-label">Our Vision</span>
+            <h3>Confidence to shape a connected future.</h3>
+            <p>To contribute to a future where individuals and businesses can confidently use technology to create opportunities, solve problems, and achieve sustainable growth.</p>
+          </article>
+        </div>
+        <div class="core-values">
+          <div class="core-values-heading">
+            <div class="eyebrow"><span></span> Core values</div>
+            <h3>Principles that guide how we work.</h3>
+          </div>
+          <ul class="core-values-grid">
+            <li class="core-value-card">
+              <span class="core-value-number" aria-hidden="true">01</span>
+              <div><h4>Innovation</h4><p>Exploring useful and relevant ways to solve problems.</p></div>
+            </li>
+            <li class="core-value-card">
+              <span class="core-value-number" aria-hidden="true">02</span>
+              <div><h4>Integrity</h4><p>Acting honestly and responsibly.</p></div>
+            </li>
+            <li class="core-value-card">
+              <span class="core-value-number" aria-hidden="true">03</span>
+              <div><h4>Excellence</h4><p>Striving for quality in our work.</p></div>
+            </li>
+            <li class="core-value-card">
+              <span class="core-value-number" aria-hidden="true">04</span>
+              <div><h4>Collaboration</h4><p>Building better solutions through teamwork.</p></div>
+            </li>
+            <li class="core-value-card">
+              <span class="core-value-number" aria-hidden="true">05</span>
+              <div><h4>Continuous Learning</h4><p>Staying curious and growing with technology.</p></div>
+            </li>
+            <li class="core-value-card">
+              <span class="core-value-number" aria-hidden="true">06</span>
+              <div><h4>Customer Focus</h4><p>Understanding needs and creating meaningful value.</p></div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
