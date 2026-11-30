@@ -5,8 +5,9 @@ body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:var(--slate);backgrou
 img{display:block;width:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid #60A5FA;outline-offset:3px}
 h1,h2,h3,p{margin-top:0}
-h1,h2,h3,.brand-name{font-family:"Manrope","DM Sans",sans-serif}
+h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
 .container{width:min(1180px,calc(100% - 48px));margin-inline:auto}
 .section-pad{padding:92px 0}
 .announcement{background:#08172D;color:#CBD8EA;font-size:12px}
@@ -16,11 +17,8 @@ h1,h2,h3,.brand-name{font-family:"Manrope","DM Sans",sans-serif}
 .site-header{height:78px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)}
 .nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px}
-.brand-mark{width:43px;height:43px;border-radius:11px;background:#EAF2FF;color:var(--blue);display:grid;place-items:center}
-.brand-mark svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
-.brand-name{display:flex;flex-direction:column;line-height:1}
-.brand-name strong{font-size:14px;letter-spacing:.035em}
-.brand-name small{font-size:9px;letter-spacing:.38em;color:var(--blue);font-weight:800;margin-top:6px}
+.site-logo{display:block;width:220px;height:auto;max-width:100%;max-height:68px;object-fit:contain;object-position:left center}
+.footer-logo{width:min(100%,300px);max-height:none}
 .main-nav{display:flex;align-items:center;gap:23px;font-size:13px;font-weight:700;color:#475569}
 .main-nav>a:not(.nav-contact):hover{color:var(--blue)}
 .nav-contact{background:var(--blue);color:#fff;padding:11px 17px;border-radius:7px;box-shadow:0 8px 20px rgba(37,99,235,.18)}
@@ -67,7 +65,7 @@ h1,h2,h3,.brand-name{font-family:"Manrope","DM Sans",sans-serif}
 .services .section-heading h2 em{color:#93C5FD}
 .section-heading>p{font-size:14px;line-height:1.85;color:var(--muted);margin:0}
 .services .section-heading>p{color:#B6C5DA}
-.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .service-card{background:#fff;color:var(--slate);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);transition:.25s}
 .service-card:hover{transform:translateY(-7px);box-shadow:0 20px 45px rgba(0,0,0,.18)}
 .service-card img{height:190px;transition:.35s}
@@ -89,6 +87,7 @@ h1,h2,h3,.brand-name{font-family:"Manrope","DM Sans",sans-serif}
 .training-columns li:before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
 .training-points{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .training-points span{padding:7px 9px;border-radius:6px;background:#EAF2FF;color:#315F9E;font-size:10px;font-weight:800}
+.training-availability{font-size:12px;color:#475569;margin:0 0 18px}
 .training-image{position:relative}
 .training-image img{height:560px;border-radius:14px}
 .training-caption{position:absolute;left:-30px;bottom:30px;background:var(--navy);color:#fff;padding:17px 20px;border-radius:9px;box-shadow:0 15px 30px rgba(16,43,80,.2);display:grid}
@@ -111,9 +110,8 @@ h1,h2,h3,.brand-name{font-family:"Manrope","DM Sans",sans-serif}
 .cert-card li{font-size:11px;color:#C6D5E8;padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}
 .cert-note{text-align:center;color:#AFC2DC;font-size:11px;margin:24px auto 18px;max-width:760px}
 .center-action{text-align:center;margin-top:38px}
-.project-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.project-card{grid-column:span 2;border-radius:12px;overflow:hidden;background:var(--light);border:1px solid var(--line)}
-.project-card:nth-child(4){grid-column:2/span 2}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.project-card{border-radius:12px;overflow:hidden;background:var(--light);border:1px solid var(--line)}
 .project-card img{height:220px;transition:.35s}
 .project-card:hover img{transform:scale(1.03)}
 .project-card>div{padding:18px}
@@ -175,9 +173,7 @@ h1,h2,h3,.brand-name{font-family:"Manrope","DM Sans",sans-serif}
 .form-submit{border:0;width:100%}
 .site-footer{background:#08172D;color:#C5D3E5;padding-top:68px}
 .footer-grid{display:grid;grid-template-columns:1.5fr .7fr 1fr 1fr;gap:50px;padding-bottom:55px}
-.brand-light{color:#fff}
-.brand-light .brand-mark{background:#17365F;color:#93C5FD}
-.brand-light .brand-name small{color:#93C5FD}
+.footer-brand .brand{display:inline-flex;max-width:100%;padding:8px 12px;border-radius:8px;background:var(--white)}
 .footer-brand p{font-size:12px;color:#94A3B8;max-width:260px;margin:20px 0 0}
 .footer-grid h3{font-size:12px;color:#fff;margin-bottom:16px}
 .footer-grid>div>a:not(.brand){display:block;font-size:11px;color:#9FB0C7;margin:8px 0}
@@ -196,16 +192,18 @@ h1,h2,h3,.brand-name{font-family:"Manrope","DM Sans",sans-serif}
 }
 @media (max-width:780px){
   html{scroll-padding-top:70px}.container{width:min(100% - 32px,1180px)}.section-pad{padding:68px 0}.announcement{display:none}.site-header{height:70px}
+  .site-header .site-logo{width:180px;max-height:60px}
   .menu-toggle{display:block}.main-nav{position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:15px 16px;display:none;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 18px 30px rgba(16,43,80,.12)}
   .main-nav.open{display:flex}.main-nav>a{padding:12px}.main-nav .nav-contact{text-align:center;margin-top:5px}
   .hero{min-height:600px;background-position:62% center}.hero-content{padding-block:55px}.hero h1{font-size:44px}.hero-copy>p{font-size:15px}.hero-trust{flex-wrap:wrap}
   .hero-actions .btn{flex:1 1 180px}.split-layout,.section-heading,.cert-heading,.contact-layout{grid-template-columns:1fr}.split-layout{gap:35px}.about-image-wrap img{height:390px}.image-badge{right:12px}.mission-grid{grid-template-columns:1fr}
   .section-heading,.cert-heading{gap:16px}.section-heading>p,.cert-heading>p{margin:0}.service-grid,.cert-grid{gap:12px}.training-layout{display:flex;flex-direction:column}.training-image img{height:420px}.training-caption{left:12px}
-  .project-grid{grid-template-columns:1fr 1fr}.project-card,.project-card:nth-child(4){grid-column:auto}.project-card:last-child{grid-column:1/-1}.product-grid{grid-template-columns:repeat(2,1fr)}.shop-toolbar{align-items:flex-start;gap:12px}.why-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}
+  .project-grid{grid-template-columns:1fr 1fr}.product-grid{grid-template-columns:repeat(2,1fr)}.shop-toolbar{align-items:flex-start;gap:12px}.why-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){
   .container{width:calc(100% - 24px)}.hero h1{font-size:38px}.hero-actions{align-items:stretch}.hero-actions .btn{width:100%}.hero-trust i{display:none}.hero-trust{gap:7px 12px}.about-image-wrap img{height:330px}.image-badge{width:135px}
-  .split-layout h2,.section-heading h2,.why-heading h2,.contact-copy h2,.training-copy h2,.cert-heading h2{font-size:33px}.service-grid,.cert-grid,.why-grid,.project-grid{grid-template-columns:1fr}.project-card:last-child{grid-column:auto}.project-card img{height:210px}
+  .site-header .site-logo{width:155px;max-height:52px}
+  .split-layout h2,.section-heading h2,.why-heading h2,.contact-copy h2,.training-copy h2,.cert-heading h2{font-size:33px}.service-grid,.cert-grid,.why-grid,.project-grid{grid-template-columns:1fr}.project-card img{height:210px}
   .training-columns{grid-template-columns:1fr}.training-image img{height:340px}.shop-toolbar{flex-direction:column}.search-box{width:100}.search-box input{width:100%}.product-grid{grid-template-columns:1fr}.product-card img{height:230px}.form-row{grid-template-columns:1fr}.contact-form{padding:20px}
   .ai-layout{grid-template-columns:1fr}.ai-image img{height:340px}.ai-list{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}.footer-bottom{height:auto;padding-block:18px;gap:8px;flex-direction:column;align-items:flex-start}.floating-whatsapp{right:14px;bottom:14px}

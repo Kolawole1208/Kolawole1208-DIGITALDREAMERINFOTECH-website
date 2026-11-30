@@ -1,35 +1,44 @@
-# Digitaldreamer_Admin Public Website
+# DIGITALDREAMERINFOTECH Public Website
 
-A responsive Phase 1 public website for Digitaldreamer_Admin, built with HTML5, CSS3 and vanilla JavaScript.
+A responsive public website for DIGITALDREAMERINFOTECH, a Technology and Digital
+Solutions Company. The site is built with HTML5, CSS3 and vanilla JavaScript.
+
+**Empowering People. Enabling Businesses. Building the Future.**
 
 ## Existing public features
 
 - Responsive corporate navigation
-- Home, About, IT Solutions, AI and Automation, Training and SIWES, Certifications, Projects, Products and Contact sections
-- Cloud, DevOps, software development, AI and IT support service cards
-- Technology training and SIWES highlights
-- Microsoft, GitHub, Kubernetes and DevOps certification preparation
-- Project and capability showcase
+- Home, About, Services, Projects, Training, Products and Contact sections
+- Software development, cloud infrastructure, DevOps, cybersecurity and AI service cards
+- Technology capability showcase without unverified client or project claims
+- Supporting information about future training, SIWES and certification preparation
 - Product category filtering and text search
 - Product and general enquiry links to WhatsApp
 - Browser-side form validation
 - A generated enquiry reference included in the WhatsApp message
 - Responsive layouts and image fallback styling
+- Open Graph and search metadata
+- Owner-provided logo in the site header and footer, with a symbol-derived SVG favicon
+
+Training programmes and learning opportunities will be announced as they
+become available. Enrolment is not currently open, and the organisation does
+not currently have an established physical training centre. Product listings
+are enquiry-based and do not indicate confirmed stock.
 
 ## WhatsApp configuration
 
-Open `script.js` and update the `BUSINESS` object:
+Open `script.js` to configure the existing business contact details:
 
 ```js
 const BUSINESS = {
   whatsapp: "2349073073873",
   email: "",
-  phoneDisplay: "09073073873",
-  location: "Campus / office address to be confirmed"
+  phoneDisplay: "09073073873"
 };
 ```
 
-The configured WhatsApp number is `09073073873`. The WhatsApp link uses international format `2349073073873`.
+The existing WhatsApp number is `09073073873`; links use international format
+`2349073073873`. No email address or office address is currently configured.
 
 ## Run locally
 

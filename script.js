@@ -1,12 +1,8 @@
-/*
-  Digitaldreamer_Admin business configuration
-  Replace the placeholder values before publishing.
-*/
+/* Business contact details. Keep the configured WhatsApp number unchanged. */
 const BUSINESS = {
-  whatsapp: "2349073073873", // Replace with your WhatsApp number, country code included, digits only.
+  whatsapp: "2349073073873",
   email: "",
-  phoneDisplay: "09073073873",
-  location: "Campus / office address to be confirmed"
+  phoneDisplay: "09073073873"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -33,16 +29,15 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = BUSINESS.phoneDisplay;
   });
   document.querySelectorAll("[data-email-display]").forEach(el => {
-    el.textContent = BUSINESS.email || "Business email to be added";
-  });
-  document.querySelectorAll("[data-location-display]").forEach(el => {
-    el.textContent = BUSINESS.location;
+    el.textContent = BUSINESS.email;
+    el.closest("[data-contact-email]")?.toggleAttribute("hidden", !BUSINESS.email);
   });
 
   const waNumber = BUSINESS.whatsapp.replace(/\D/g, "");
   const waBase = `https://wa.me/${waNumber}`;
   const floatingWhatsApp = document.getElementById("floatingWhatsApp");
-  floatingWhatsApp?.setAttribute("href", `${waBase}?text=${encodeURIComponent("Hello Digitaldreamer_Admin, I would like to make an enquiry.")}`);
+  document.querySelector("[data-footer-whatsapp]")?.setAttribute("href", waBase);
+  floatingWhatsApp?.setAttribute("href", `${waBase}?text=${encodeURIComponent("Hello DIGITALDREAMERINFOTECH, I would like to make an enquiry.")}`);
   floatingWhatsApp?.setAttribute("target", "_blank");
   floatingWhatsApp?.setAttribute("rel", "noopener");
 
@@ -79,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".order-btn").forEach(button => {
     button.addEventListener("click", () => {
       const product = button.dataset.product || "a product";
-      const message = `Hello Digitaldreamer_Admin, please share the current price and availability for: ${product}.`;
+      const message = `Hello DIGITALDREAMERINFOTECH, please share the current price and availability for: ${product}.`;
       window.open(`${waBase}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
     });
   });
@@ -114,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
       formError.classList.add("success");
     }
     const message = [
-      "Hello Digitaldreamer_Admin, I have an enquiry.",
+      "Hello DIGITALDREAMERINFOTECH, I have an enquiry.",
       `Reference: ${reference}`,
       `Name: ${data.get("name")}`,
       `Email: ${data.get("email")}`,
