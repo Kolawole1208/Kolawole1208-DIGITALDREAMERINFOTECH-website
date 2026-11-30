@@ -8,7 +8,7 @@ Solutions Company. The site is built with HTML5, CSS3 and vanilla JavaScript.
 ## Existing public features
 
 - Responsive corporate navigation
-- Home, About Us, Services, How We Work, Projects, Training, Products and Contact sections
+- Home, About Us, Services, How We Work, Projects, Training, Products, FAQ and Contact sections
 - Company introduction, mission, vision and six core values
 - A four-stage process covering discovery, planning, implementation, review and support
 - Software development, cloud infrastructure, DevOps, cybersecurity and AI service cards
@@ -17,6 +17,7 @@ Solutions Company. The site is built with HTML5, CSS3 and vanilla JavaScript.
 - Product category filtering and text search
 - Product and general enquiry links to WhatsApp
 - Browser-side form validation
+- Keyboard-accessible FAQ disclosures
 - A generated enquiry reference included in the WhatsApp message
 - Responsive layouts and image fallback styling
 - Open Graph and search metadata
