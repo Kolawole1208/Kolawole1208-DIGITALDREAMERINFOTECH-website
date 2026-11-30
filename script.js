@@ -1,7 +1,7 @@
 /* Business contact details. Keep the configured WhatsApp number unchanged. */
 const BUSINESS = {
   whatsapp: "2349073073873",
-  email: "",
+  email: "digitaldreamer.services@outlook.com",
   phoneDisplay: "09073073873"
 };
 
@@ -31,6 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-email-display]").forEach(el => {
     el.textContent = BUSINESS.email;
     el.closest("[data-contact-email]")?.toggleAttribute("hidden", !BUSINESS.email);
+  });
+  document.querySelectorAll("[data-email-link]").forEach(link => {
+    link.setAttribute("href", `mailto:${BUSINESS.email}`);
   });
 
   const waNumber = BUSINESS.whatsapp.replace(/\D/g, "");

@@ -35,13 +35,14 @@ Open `script.js` to configure the existing business contact details:
 ```js
 const BUSINESS = {
   whatsapp: "2349073073873",
-  email: "",
+  email: "digitaldreamer.services@outlook.com",
   phoneDisplay: "09073073873"
 };
 ```
 
 The existing WhatsApp number is `09073073873`; links use international format
-`2349073073873`. No email address or office address is currently configured.
+`2349073073873`. The official email is
+`digitaldreamer.services@outlook.com`. No office address is currently configured.
 
 ## Run locally
 

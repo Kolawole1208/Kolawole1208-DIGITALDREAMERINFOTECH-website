@@ -212,7 +212,7 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
 .contact-details div{border-left:3px solid var(--blue);padding:4px 0 4px 13px;display:grid}
 .contact-details span{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .contact-details strong{font-size:12px}
-.contact-details strong a{color:var(--navy);font-size:14px;text-decoration:none}
+.contact-details strong a{color:var(--navy);font-size:14px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .contact-details strong a:hover{text-decoration:underline}
 .contact-form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px;box-shadow:0 18px 45px rgba(16,43,80,.06)}
 .contact-form h3{font-size:20px;margin-bottom:18px}
@@ -231,6 +231,7 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
 .footer-brand p{font-size:12px;color:#94A3B8;max-width:260px;margin:20px 0 0}
 .footer-grid h3{font-size:12px;color:#fff;margin-bottom:16px}
 .footer-grid>div>a:not(.brand){display:block;font-size:11px;color:#9FB0C7;margin:8px 0}
+.footer-grid .footer-email{overflow-wrap:anywhere}
 .footer-grid>div>a:hover{color:#93C5FD}
 .footer-grid>div>p{font-size:11px;color:#9FB0C7;margin:7px 0}
 .social-links{display:flex;gap:7px;margin-top:14px}
