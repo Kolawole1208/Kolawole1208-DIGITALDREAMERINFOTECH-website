@@ -71,6 +71,27 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
 .core-value-number{flex:0 0 36px;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#EAF2FF;color:var(--blue);font:800 11px "Manrope","DM Sans",sans-serif}
 .core-value-card h4{font-family:"Manrope","DM Sans",sans-serif;font-size:14px;line-height:1.4;color:var(--navy);margin:2px 0 5px}
 .core-value-card p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.story-impact{background:#F8FAFC}
+.story-intro{max-width:800px;margin-bottom:34px}
+.story-intro h2{font-size:clamp(34px,4vw,48px);line-height:1.14;letter-spacing:-.045em;color:var(--navy);margin:14px 0}
+.story-intro h2 em{font-style:normal;color:var(--blue)}
+.story-intro>p{font-size:16px;line-height:1.8;color:var(--muted);margin:0}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.story-card{min-width:0;padding:26px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.story-training-card{background:#EAF2FF;border-color:#D7E6FF}
+.story-card-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+.story-card-number{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:var(--navy);color:#fff;font:800 12px "Manrope","DM Sans",sans-serif}
+.story-card-label{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.story-card h3,.story-impact-copy h3{font-size:18px;line-height:1.45;color:var(--navy);margin:0 0 10px}
+.story-card p,.story-impact-copy p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.story-impact-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:center;gap:30px;padding:30px;border-radius:12px;background:var(--navy);color:#fff}
+.story-stat{display:grid;justify-items:start;gap:8px;padding-right:28px;border-right:1px solid rgba(255,255,255,.16)}
+.story-stat .story-card-label{color:#93C5FD}
+.story-stat strong{font:800 clamp(64px,8vw,88px)/.95 "Manrope","DM Sans",sans-serif;color:#fff}
+.story-stat>span:last-child{max-width:220px;color:#C2D2E6;font-size:12px;line-height:1.6}
+.story-impact-copy h3{color:#fff}
+.story-impact-copy p{color:#D5E1F2}
+.story-impact-copy p+p{margin-top:12px}
 .services{background:var(--navy);color:#fff}
 .section-heading{display:grid;grid-template-columns:1fr .55fr;gap:70px;align-items:end;margin-bottom:42px}
 .section-heading h2{color:var(--navy);margin-bottom:0}
@@ -251,8 +272,10 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
   .menu-toggle{display:block}.main-nav{position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:15px 16px;display:none;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 18px 30px rgba(16,43,80,.12)}
   .main-nav.open{display:flex}.main-nav>a{padding:12px}.main-nav .nav-contact{text-align:center;margin-top:5px}
   .hero{min-height:600px;background-position:62% center}.hero-content{padding-block:55px}.hero h1{font-size:44px}.hero-copy>p{font-size:15px}.hero-trust{flex-wrap:wrap}
-  .hero-actions .btn{flex:1 1 180px}.split-layout,.section-heading,.cert-heading,.contact-layout{grid-template-columns:1fr}.split-layout{gap:35px}.about-image-wrap img{height:390px}.image-badge{right:12px}
+  .hero-actions .btn{flex:1 1 180px}
+  .split-layout,.section-heading,.cert-heading,.contact-layout,.story-grid{grid-template-columns:1fr}.split-layout{gap:35px}.about-image-wrap img{height:390px}.image-badge{right:12px}
   .section-heading,.cert-heading{gap:16px}.section-heading>p,.cert-heading>p{margin:0}.faq-list{grid-template-columns:1fr}.service-grid,.cert-grid,.process-grid{gap:12px}.process-cta{align-items:flex-start;flex-direction:column}.training-layout{display:flex;flex-direction:column}.training-image img{height:420px}.training-caption{left:12px}
+  .story-impact-card{grid-column:auto;grid-template-columns:1fr;gap:20px}.story-stat{padding:0 0 18px;border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}
   .project-grid{grid-template-columns:1fr 1fr}.product-grid{grid-template-columns:repeat(2,1fr)}.shop-toolbar{align-items:flex-start;gap:12px}.why-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){
