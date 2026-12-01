@@ -8,10 +8,10 @@ Solutions Company. The site is built with HTML5, CSS3 and vanilla JavaScript.
 ## Existing public features
 
 - Responsive corporate navigation
-- Home, About Us, Services, How We Work, Projects, Training, Products, FAQ and Contact sections
+- Home, About Us, Technology Capabilities, How We Work, Projects, Training, Products, FAQ and Contact sections
 - Company introduction, mission, vision and six core values
 - A four-stage process covering discovery, planning, implementation, review and support
-- Software development, cloud infrastructure, DevOps, cybersecurity and AI service cards
+- Seven capability cards for web design, software development, Azure/cloud computing, DevOps/CI/CD, Kubernetes/containerisation, cybersecurity/DevSecOps and AI/automation
 - Technology capability showcase without unverified client or project claims
 - Supporting information about future training, SIWES and certification preparation
 - Product category filtering and text search
