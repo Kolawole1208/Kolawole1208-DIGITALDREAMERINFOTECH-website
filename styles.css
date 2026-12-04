@@ -94,6 +94,42 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
 .story-impact-copy h3{color:#fff}
 .story-impact-copy p{color:#D5E1F2}
 .story-impact-copy p+p{margin-top:12px}
+.business-registration{background:#F8FAFC}
+.registration-heading{max-width:780px;margin-bottom:32px}
+.registration-heading h2{font-size:clamp(34px,4vw,48px);line-height:1.14;letter-spacing:-.045em;color:var(--navy);margin:14px 0}
+.registration-heading>p{font-size:16px;line-height:1.8;color:var(--muted);margin:0}
+.registration-heading>p strong{color:var(--navy)}
+.registration-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:18px;align-items:stretch}
+.registration-details-card,.registration-certificate-card{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(16,43,80,.05)}
+.registration-details-card{padding:30px}
+.registration-number{display:flex;align-items:center;gap:14px;padding:17px 20px;border-radius:10px;background:var(--navy);color:#fff}
+.registration-number>span:first-child{font-size:11px;font-weight:700;color:#C5D3E5}
+.registration-number strong{font:800 28px/1 "Manrope","DM Sans",sans-serif;letter-spacing:.04em}
+.registration-type{margin-left:auto;padding:6px 9px;border:1px solid rgba(255,255,255,.25);border-radius:20px;font-size:10px;font-weight:700;color:#E2E8F0;white-space:nowrap}
+.registration-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin:26px 0 0}
+.registration-facts div{min-width:0}
+.registration-facts dt{margin-bottom:5px;color:#64748B;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.registration-facts dd{margin:0;color:var(--navy);font-size:13px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.registration-disclaimer{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.7}
+.registration-certificate-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:32px;background:#EAF2FF;border-color:#D7E6FF}
+.certificate-cac-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;font:800 12px "Manrope","DM Sans",sans-serif;letter-spacing:.06em}
+.certificate-card-label{margin:18px 0 7px;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.registration-certificate-card h3{margin:0 0 8px;color:var(--navy);font-size:21px;line-height:1.35}
+.registration-certificate-card>p:not(.certificate-card-label){margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.7}
+.registration-certificate-card .btn{width:100%;justify-content:space-between}
+.certificate-card-note{margin-top:12px;color:#64748B;font-size:10px;line-height:1.6}
+.certificate-dialog{width:min(760px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;overflow:auto;border:0;border-radius:14px;background:#fff;color:var(--slate);box-shadow:0 24px 80px rgba(8,23,45,.3)}
+.certificate-dialog::backdrop{background:rgba(8,23,45,.78);backdrop-filter:blur(3px)}
+.certificate-dialog-shell{padding:22px}
+.certificate-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.certificate-dialog-header .certificate-card-label{margin:0 0 4px}
+.certificate-dialog-header h3{margin:0;color:var(--navy);font-size:19px}
+.certificate-dialog-close{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+.certificate-dialog-close span{font-size:20px;line-height:1}
+.certificate-image-frame{display:grid;place-items:center;min-height:180px;padding:18px 0}
+.certificate-image-frame img{width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 190px);object-fit:contain}
+.certificate-dialog-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.certificate-dialog-footer a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .services{background:var(--navy);color:#fff}
 .section-heading{display:grid;grid-template-columns:1fr .55fr;gap:70px;align-items:end;margin-bottom:42px}
 .section-heading h2{color:var(--navy);margin-bottom:0}
@@ -280,6 +316,7 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
   .split-layout,.section-heading,.cert-heading,.contact-layout,.story-grid{grid-template-columns:1fr}.split-layout{gap:35px}.about-image-wrap img{height:390px}.image-badge{right:12px}
   .section-heading,.cert-heading{gap:16px}.section-heading>p,.cert-heading>p{margin:0}.faq-list{grid-template-columns:1fr}.service-grid,.cert-grid,.process-grid{gap:12px}.process-cta{align-items:flex-start;flex-direction:column}.training-layout{display:flex;flex-direction:column}.training-image img{height:420px}.training-caption{left:12px}
   .story-impact-card{grid-column:auto;grid-template-columns:1fr;gap:20px}.story-stat{padding:0 0 18px;border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .registration-layout{grid-template-columns:1fr}.registration-certificate-card{min-height:280px}
   .project-grid{grid-template-columns:1fr 1fr}.product-grid{grid-template-columns:repeat(2,1fr)}.shop-toolbar{align-items:flex-start;gap:12px}.why-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){
@@ -290,6 +327,7 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
   .split-layout h2,.section-heading h2,.why-heading h2,.contact-intro h2,.contact-copy h2,.training-copy h2,.cert-heading h2{font-size:33px}.service-grid,.cert-grid,.why-grid,.project-grid{grid-template-columns:1fr}.project-card img{height:210px}
   .training-columns{grid-template-columns:1fr}.training-image img{height:340px}.shop-toolbar{flex-direction:column;align-items:stretch}.search-box{width:100%}.search-box input{width:100%}.product-grid{grid-template-columns:1fr}.product-card img{height:230px}.form-row{grid-template-columns:1fr}.contact-form{padding:20px}
   .ai-layout{grid-template-columns:1fr}.ai-image img{height:340px}.ai-list{grid-template-columns:1fr}
+  .registration-details-card,.registration-certificate-card{padding:20px}.registration-number{flex-wrap:wrap;gap:8px 12px}.registration-number strong{font-size:25px}.registration-type{margin-left:0}.registration-facts{grid-template-columns:1fr;gap:15px;margin-top:20px}.certificate-dialog-shell{padding:14px}.certificate-dialog-header{align-items:flex-start}.certificate-dialog-header h3{font-size:16px}.certificate-dialog-footer{align-items:flex-start;flex-direction:column}.certificate-image-frame{padding:12px 0}
   .footer-grid{grid-template-columns:1fr}.footer-bottom{height:auto;padding-block:18px;gap:8px;flex-direction:column;align-items:flex-start}.floating-whatsapp{right:14px;bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn,.service-card,.product-card{transition:none}}

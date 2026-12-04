@@ -23,6 +23,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const certificateDialog = document.getElementById("cacCertificateDialog");
+  document.getElementById("openCacCertificate")?.addEventListener("click", () => {
+    certificateDialog?.showModal();
+  });
+  document.getElementById("closeCacCertificate")?.addEventListener("click", () => {
+    certificateDialog?.close();
+  });
+  certificateDialog?.addEventListener("cancel", event => {
+    event.preventDefault();
+    certificateDialog.close();
+  });
+  certificateDialog?.addEventListener("keydown", event => {
+    if (event.key === "Escape") certificateDialog.close();
+  });
+  certificateDialog?.addEventListener("click", event => {
+    if (event.target === certificateDialog) certificateDialog.close();
+  });
+
   document.getElementById("year").textContent = new Date().getFullYear();
 
   document.querySelectorAll("[data-phone-display]").forEach(el => {
