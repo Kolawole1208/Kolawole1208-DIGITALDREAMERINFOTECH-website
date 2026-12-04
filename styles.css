@@ -1,11 +1,13 @@
-:root{--navy:#102B50;--blue:#2563EB;--accent:#60A5FA;--slate:#1E293B;--muted:#64748B;--light:#F1F5F9;--white:#fff;--line:#E2E8F0}
+:root{--navy:#102B50;--blue:#2563EB;--accent:#60A5FA;--slate:#1E293B;--muted:#53657A;--light:#F1F5F9;--white:#fff;--line:#E2E8F0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:82px}
 body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:var(--slate);background:var(--white);line-height:1.65}
 img{display:block;width:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
-:focus-visible{outline:3px solid #60A5FA;outline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;box-shadow:0 0 0 1px var(--white)}
+.skip-link{position:fixed;top:8px;left:8px;z-index:1000;transform:translateY(calc(-100% - 12px));padding:10px 14px;border:2px solid var(--blue);border-radius:6px;background:var(--white);color:var(--navy);font-size:14px;font-weight:800}
+.skip-link:focus-visible{transform:translateY(0)}
 h1,h2,h3,p{margin-top:0}
 h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
 .container{width:min(1180px,calc(100% - 48px));margin-inline:auto}
@@ -170,6 +172,7 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
 .filter-btn{border:1px solid var(--line);background:#fff;color:#64748B;padding:8px 13px;border-radius:30px;font-size:11px;font-weight:800;cursor:pointer}
 .filter-btn.active,.filter-btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 .search-box{height:40px;border:1px solid var(--line);background:#fff;border-radius:7px;display:flex;align-items:center;gap:7px;padding:0 10px}
+.search-box:focus-within{outline:3px solid var(--blue);outline-offset:2px;border-color:var(--blue)}
 .search-box input{width:160px;border:0;outline:0;font-size:11px}
 .product-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .product-card{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;transition:.25s}
@@ -244,6 +247,7 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
 .contact-form input,.contact-form select,.contact-form textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:11px 12px;margin-top:6px;outline:0;color:var(--slate)}
 .contact-form textarea{resize:vertical}
 .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.contact-form input:focus-visible,.contact-form select:focus-visible,.contact-form textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 1px var(--white)}
 .form-error{min-height:20px;color:#B91C1C;font-size:11px;margin:0 0 8px}
 .form-submit{border:0;width:100%}
 .site-footer{background:#08172D;color:#C5D3E5;padding-top:68px}
@@ -284,7 +288,7 @@ h1,h2,h3{font-family:"Manrope","DM Sans",sans-serif}
   .process-grid{grid-template-columns:1fr}
   .site-header .site-logo{width:155px;max-height:52px}
   .split-layout h2,.section-heading h2,.why-heading h2,.contact-intro h2,.contact-copy h2,.training-copy h2,.cert-heading h2{font-size:33px}.service-grid,.cert-grid,.why-grid,.project-grid{grid-template-columns:1fr}.project-card img{height:210px}
-  .training-columns{grid-template-columns:1fr}.training-image img{height:340px}.shop-toolbar{flex-direction:column}.search-box{width:100}.search-box input{width:100%}.product-grid{grid-template-columns:1fr}.product-card img{height:230px}.form-row{grid-template-columns:1fr}.contact-form{padding:20px}
+  .training-columns{grid-template-columns:1fr}.training-image img{height:340px}.shop-toolbar{flex-direction:column;align-items:stretch}.search-box{width:100%}.search-box input{width:100%}.product-grid{grid-template-columns:1fr}.product-card img{height:230px}.form-row{grid-template-columns:1fr}.contact-form{padding:20px}
   .ai-layout{grid-template-columns:1fr}.ai-image img{height:340px}.ai-list{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}.footer-bottom{height:auto;padding-block:18px;gap:8px;flex-direction:column;align-items:flex-start}.floating-whatsapp{right:14px;bottom:14px}
 }

@@ -1,6 +1,6 @@
 [build]
 base = "."
-command = "mkdir dist && cp index.html styles.css script.js favicon.svg 'DigitalDreamer Infotech Logo Identity.webp' login.html auth.js portal.css portal.js workforce.js customer-portal.html student-portal.html instructor-portal.html staff-portal.html 404.html dist/"
+command = "mkdir dist && cp index.html styles.css script.js favicon.svg 'DigitalDreamer Infotech Logo Identity.webp' login.html auth.js portal.css portal.js workforce.js customer-portal.html student-portal.html instructor-portal.html staff-portal.html 404.html robots.txt sitemap.xml social-share.png dist/"
 publish = "dist"
 
 [[redirects]]

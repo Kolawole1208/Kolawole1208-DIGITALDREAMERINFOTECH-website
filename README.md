@@ -5,16 +5,19 @@ Solutions Company. The site is built with HTML5, CSS3 and vanilla JavaScript.
 
 **Empowering People. Enabling Businesses. Building the Future.**
 
+Alongside technology services, practical technology education and skills
+development are a second core activity.
+
 ## Existing public features
 
 - Responsive corporate navigation
-- Home, About Us, Our Story & Impact, Technology Capabilities, How We Work, Projects, Training, Products, FAQ and Contact sections
+- Home, About Us, Our Story & Impact, Technology Capabilities, How We Work, Capabilities in Practice, Training, Products, FAQ and Contact sections
 - Company introduction, mission, vision and six core values
 - Organization history and verified training milestones
 - A four-stage process covering discovery, planning, implementation, review and support
 - Seven capability cards for web design, software development, Azure/cloud computing, DevOps/CI/CD, Kubernetes/containerisation, cybersecurity/DevSecOps and AI/automation
 - Technology capability showcase without unverified client or project claims
-- Supporting information about future training, SIWES and certification preparation
+- Practical technology education and skills development as a second core activity, including information about future training, SIWES and certification preparation
 - Product category filtering and text search
 - Product and general enquiry links to WhatsApp
 - Contact form with required-field validation and optional contact details
@@ -139,7 +142,8 @@ inventory are supplied.
 
 ## Launch checklist
 
-- Add the official email and office address
+- Confirm contact details remain current; publish an office address only if
+  one is confirmed for public use
 - Have an authorized administrator publish real programmes/courses and create
   course schedules, assignments, SIWES placements and attendance records
 - Create instructor and staff accounts through Django admin; assign course
@@ -147,7 +151,7 @@ inventory are supplied.
   access
 - Confirm training details, SIWES arrangements, prices and course availability
 - Replace or supplement stock Unsplash imagery with approved business images
-- Add only genuine projects and testimonials
+- Include project work or testimonials only when verified and authorized
 - Configure secure HTTPS hosting and production CORS/CSRF trusted origins
 - Implement certification-progress tracking before showing learner certification records
 
